@@ -254,7 +254,7 @@
     }
     @media only screen and (max-width: 1290px) {  
     .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
-            width:calc(33% - 43px);
+            width:calc(33% - 53px);
             height:auto;
             margin-bottom:40px;
         }
@@ -262,17 +262,7 @@
             height:200px;
         }
     }
-    @media only screen and (max-width: 1080px) {  
-    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
-            width:calc(50% - 46px);
-            height:auto;
-            margin-bottom:40px;
-        }
-    .cityimgs {
-            height:280px;
-        }
-    }
-    @media only screen and (max-width: 1067px) {  
+    @media only screen and (max-width: 1225px) {  
     .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
             width:calc(100% - 40px);
             height:auto;
@@ -423,7 +413,7 @@ const button = document.getElementById('searchbtn');
         <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">44,048,311</td>
         <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $46.1 trillion</td>
         <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">4,863,327,395</td>
-        <td style="cursor:pointer" onclick="copycap()" id="cap">49</td>
+        <td style="cursor:pointer" onclick="copycap()" id="cap">46 full, 2 partial<br>2 disputed</td>
     </tr>
 
 </table>
@@ -476,8 +466,206 @@ achievements, like the world's tallest skyscraper. It is arguably the most impor
 <svg id="svg" width="100%" height="100%" style="border-radius:30px;" viewBox="0 0 348 372" class="asiamap">
     <image id="countrymap" href="Asia.svg" height="100%" style="float:left;" />
     <title id="countrytitle">Asia</title>
-
-    
+    <g onclick="getCountry('India')">
+        <title>India</title>
+        <polygon fill="transparent" points="156,291,162,281,163,270,162,258,167,254,176,240,179,234,185,233,184,227,182,225,182,222,181,221,180,220,181,218,183,218,180,216,180,212,184,214,185,217,189,218,193,219,192,222,190,223,191,227,192,224,193,224,194,231,196,231,196,228,196,223,198,224,199,219,198,218,199,214,199,212,202,209,204,210,203,207,204,205,202,204,201,203,200,200,198,202,196,200,195,202,193,203,191,207,188,207,189,208,190,208,191,211,187,211,186,211,184,212,182,211,181,209,181,207,180,206,179,206,178,209,179,211,179,213,177,213,175,212,170,211,169,209,167,209,163,208,155,203,155,198,157,196,154,194,151,192,150,192,150,191,148,187,149,186,150,188,151,186,150,184,148,183,148,180,146,178,144,175,142,174,142,177,139,178,135,177,134,179,135,180,135,182,135,184,137,186,138,187,140,188,138,190,138,193,137,196,136,198,135,201,134,203,133,207,130,207,129,206,128,208,127,210,127,211,129,212,129,215,131,216,132,220,132,222,126,222,125,225,127,228,129,228,132,227,131,229,127,230,129,234,133,237,136,235,137,230,138,231,138,233,138,235,139,237,138,240,140,248,142,258,146,267,149,274,153,285"/>
+    </g>
+    <g onclick="getCountry('China')">
+        <title>China</title>
+        <polygon fill="transparent" points="238,234,240,232,244,233,244,237,245,239,243,241,242,244,242,247,245,248,247,245,248,242,247,239,246,237,246,235,249,233,252,233,255,231,258,229,262,227,265,223,269,217,268,213,270,208,271,204,272,199,269,196,270,194,269,190,266,186,263,182,261,179,258,177,259,172,261,169,264,168,263,165,258,165,256,167,254,165,252,163,250,163,248,162,248,159,250,160,251,158,251,156,253,154,254,151,257,153,257,157,258,159,257,161,260,159,261,157,263,156,264,156,264,154,266,152,267,151,267,150,267,148,268,148,269,149,272,149,270,147,272,147,273,146,273,145,274,145,273,143,275,143,276,143,276,141,274,138,273,135,274,133,277,134,277,130,276,125,276,123,275,121,274,120,271,122,270,123,267,123,265,122,265,120,263,118,260,117,254,115,251,112,248,108,244,103,240,101,236,99,228,100,228,103,230,103,232,106,230,107,231,111,232,113,230,114,230,116,226,115,227,120,226,121,228,123,232,123,232,121,234,122,240,127,237,127,233,129,233,131,229,133,228,135,224,134,222,134,222,137,225,140,223,141,222,143,220,145,217,145,213,146,210,148,208,148,204,147,201,146,199,144,195,144,188,144,185,144,181,139,180,137,177,136,175,134,168,133,166,132,167,130,166,127,164,126,163,123,160,122,157,120,154,117,152,117,152,119,150,120,150,122,151,125,150,127,145,125,145,132,146,134,143,133,139,134,141,135,142,138,144,142,143,142,143,144,144,147,142,147,139,149,139,151,136,151,135,154,133,154,133,153,131,153,129,155,129,158,130,160,130,161,133,161,133,163,135,166,133,167,134,168,136,168,138,170,138,172,142,174,144,175,146,178,148,179,148,181,148,183,151,186,150,188,148,187,149,189,150,192,154,194,158,198,158,196,159,196,160,198,165,201,166,201,169,204,170,205,172,205,174,206,177,207,180,206,181,209,182,205,184,204,185,206,187,206,188,206,188,207,191,207,191,206,192,203,195,202,195,201,197,202,200,200,200,202,201,204,204,205,204,204,206,205,207,208,208,208,209,215,208,218,207,221,208,224,209,223,211,222,212,226,214,227,213,231,215,232,216,234,219,233,220,235,221,235,220,231,221,229,224,230,225,228,226,230,229,228,229,227,230,226,232,228,235,228,234,230,234,232,236,233"/>
+    </g>
+    <g onclick="getCountry('Russia')">
+        <title>Russia</title>
+        <polygon fill="transparent" points="101,0,124,7,132,12,151,17,145,27,163,23,177,22,193,29,216,32,197,17,226,18,216,23,225,28,235,30,249,34,259,33,270,38,288,36,300,31,311,40,318,44,343,46,344,52,328,52,319,55,337,62,328,65,327,72,313,72,315,81,322,89,324,107,322,128,323,109,318,103,304,87,303,82,306,81,306,77,307,72,303,63,301,70,297,67,290,67,289,72,294,76,285,78,279,75,264,76,260,93,264,92,267,97,270,96,275,99,280,100,279,96,286,104,290,109,299,119,294,116,296,122,303,129,299,127,299,130,297,127,294,121,291,116,287,109,283,105,283,109,286,115,288,120,288,128,286,135,286,142,283,144,280,143,279,142,278,145,276,144,277,143,276,140,272,135,273,133,277,134,277,132,276,125,277,123,275,120,272,121,270,123,267,123,265,122,263,119,259,116,254,115,251,111,243,103,239,101,234,99,229,100,228,103,230,103,231,106,231,111,232,113,230,115,226,115,224,113,219,113,217,115,212,117,206,116,204,114,200,112,197,112,193,113,188,111,186,108,177,105,176,108,178,111,178,113,177,115,173,114,170,113,168,112,165,110,163,110,160,111,158,114,154,116,152,117,150,114,149,116,146,114,140,109,136,110,133,108,132,110,123,100,118,97,114,99,111,97,107,96,105,97,103,92,98,91,96,93,91,95,81,97,82,100,84,101,82,102,82,104,80,106,82,107,85,108,85,110,82,110,81,112,78,109,74,109,71,111,68,110,65,108,62,107,64,106,68,106,71,108,73,106,74,100,74,97,75,91,77,85,74,76,74,70,74,62,74,58,77,50,77,40,71,37,69,32,71,26,78,27,82,28,89,29,93,23,102,23,102,18,112,13,123,15,117,9,102,5"/>
+    </g>
+    <g onclick="getCountry('Turkey')">
+        <title>Türkiye</title>
+        <polygon fill="transparent" points="0,154,1,157,3,157,4,161,2,161,2,163,5,164,4,165,5,167,6,169,7,170,9,169,11,171,14,171,14,168,18,170,20,172,24,171,25,169,27,170,29,168,30,169,29,171,30,173,31,171,31,168,33,169,35,168,37,169,39,169,42,167,44,168,46,167,47,166,49,167,51,167,51,168,53,167,52,165,51,164,51,162,49,158,50,158,51,156,50,155,48,155,47,153,47,151,45,149,42,149,38,151,36,150,33,151,29,149,26,148,24,147,20,147,15,149,15,151,12,150,9,150,8,151,11,152,8,153,9,154,6,154,5,154,4,153,2,154"/>
+    </g>
+    <g onclick="getCountry('Japan')">
+        <title>Japan</title>
+        <polygon fill="transparent" points="300,132,303,135,308,138,311,138,315,134,312,140,314,141,311,143,311,147,305,144,303,145,305,147,307,149,309,152,312,155,313,162,312,164,314,167,314,171,315,173,315,177,312,177,310,178,306,176,307,179,305,183,303,180,301,182,299,183,299,186,295,186,295,191,296,195,295,205,292,215,291,212,293,207,293,198,292,192,290,187,287,186,289,184,290,180,294,175,300,173,303,174,302,172,302,166,303,166,304,169,306,167,307,164,308,163,307,160,307,156,305,155,305,153,305,151,303,149,302,147,301,145,301,143,300,141,303,142,302,139,302,137,299,133"/>
+    </g>
+    <g onclick="getCountry('Taiwan')">
+        <title>Taiwan</title>
+        <polygon fill="transparent" points="274,217,276,218,276,221,276,224,276,227,275,229,275,232,274,230,272,228,272,224,273,220"/>
+    </g>
+    <g onclick="getCountry('SaudiArabia')">
+        <title>Saudi Arabia</title>
+        <polygon fill="transparent" points="29,200,32,201,34,198,36,198,37,196,34,191,40,189,43,189,56,201,61,201,64,202,65,204,67,204,68,207,70,209,72,211,72,214,73,217,75,220,76,221,77,223,81,228,88,229,89,231,88,240,80,244,72,246,69,248,67,251,66,253,65,252,62,251,60,251,57,251,56,250,55,252,55,254,54,255,53,252,51,249,49,245,48,241,46,239,44,238,43,234,42,232,43,230,39,223,37,221,36,216,33,211,30,206,28,205,29,202"/>
+    </g>
+    <g onclick="getCountry('Indonesia')">
+        <title>Indonesia</title>
+        <polygon fill="transparent" points="208,301,214,303,216,307,221,311,224,316,230,322,233,325,232,329,234,330,236,334,238,332,242,336,246,337,245,339,239,338,238,349,242,351,245,352,246,355,252,354,253,352,262,355,257,356,259,358,262,358,265,359,268,360,273,360,278,361,280,360,284,361,287,360,293,359,296,358,302,355,306,354,313,356,320,350,321,348,321,354,310,360,307,359,303,360,299,360,293,361,293,364,291,369,286,371,288,368,289,366,291,366,292,363,292,361,288,362,284,362,281,363,278,364,281,367,279,369,278,367,276,366,274,363,270,364,268,363,265,363,263,362,259,360,257,361,255,360,252,360,250,358,247,358,245,358,243,357,240,356,240,355,236,354,238,351,237,348,236,350,234,350,233,347,228,342,226,338,223,339,221,334,218,332,218,329,220,332,225,335,223,330,220,324,215,322,213,319,219,322,218,319,215,315,214,313,211,309,209,304"/>
+        <polygon fill="transparent" points="249,317,252,321,256,321,257,318,261,320,264,319,265,315,266,313,267,307,271,306,274,309,272,312,274,315,273,317,277,321,280,321,283,319,286,320,291,321,295,318,293,324,289,324,284,323,281,323,281,328,282,331,284,328,289,327,289,329,291,332,289,333,287,331,284,333,285,335,286,337,286,340,287,342,289,342,288,349,285,348,284,345,283,342,282,340,282,336,280,338,280,341,281,346,281,349,278,349,278,347,278,344,278,340,276,340,276,337,278,333,278,329,279,324,276,322,274,321,273,325,273,328,271,329,269,332,270,335,269,339,269,342,267,340,264,343,264,340,261,340,260,337,259,339,256,340,255,337,252,338,250,333,251,330,249,331,248,328,248,326,249,325,248,324,248,320"/>
+        <polygon fill="transparent" points="341,336,339,364,337,359,333,360,329,361,331,357,333,355,332,349,330,346,322,343,322,349,320,354,320,341,320,338,317,343,317,341,316,339,314,337,317,337,320,336,320,334,316,335,315,332,312,331,310,334,308,333,307,337,310,338,311,341,308,339,306,340,303,341,300,342,298,341,297,338,300,338,303,337,297,335,296,333,293,334,293,332,299,332,301,331,301,328,302,325,301,321,302,317,305,314,303,319,305,318,305,320,304,322,306,323,308,326,303,324,304,329,303,331,307,333,310,331,310,328,309,326,311,325,313,327,311,328,314,328,316,327,318,327,321,328,321,330,321,336,323,339,324,339,327,335,330,334,326,332,325,328,328,330,331,332,333,332,337,335"/>
+    </g>
+    <g onclick="getCountry('Pakistan')">
+        <title>Pakistan</title>
+        <polygon fill="transparent" points="125,225,126,224,126,222,128,222,130,222,131,222,132,221,132,219,131,216,129,216,129,213,127,212,127,210,129,206,130,207,133,206,134,203,135,202,136,198,137,195,138,193,138,190,140,188,137,187,135,184,135,181,134,179,135,177,139,178,141,177,142,176,142,174,140,173,139,173,138,172,138,170,136,168,133,168,131,169,128,169,126,172,127,174,127,176,126,178,127,181,123,180,125,183,123,185,123,187,123,190,122,190,120,190,119,192,117,192,116,194,116,198,114,199,111,200,109,200,106,200,101,198,103,201,104,203,106,205,107,209,109,210,109,212,107,212,106,214,105,216,106,219,110,218,114,218,118,217,120,219,122,220,123,224"/>
+    </g>
+    <g onclick="getCountry('Iran')">
+        <title>Iran</title>
+        <polygon fill="transparent" points="78,167,80,165,84,163,87,165,92,166,95,169,98,170,98,174,98,179,97,183,99,183,98,185,100,191,103,192,103,194,101,198,103,202,104,204,107,205,107,209,109,209,109,212,107,212,105,214,105,218,102,217,97,217,93,216,92,213,91,210,89,212,85,213,82,211,79,209,75,207,74,202,72,199,71,197,70,197,67,198,66,196,65,193,64,193,64,190,62,187,59,185,58,184,56,181,56,179,57,176,57,174,58,173,56,172,54,171,53,168,52,165,51,162,50,158,51,156,53,159,56,160,58,158,60,157,61,159,60,160,62,162,64,164,66,166,68,168,71,170,76,169,78,169"/>
+    </g>
+    <g onclick="getCountry('SouthKorea')">
+        <title>South Korea</title>
+        <polygon fill="transparent" points="273,165,274,162,277,162,277,161,279,164,281,166,283,168,284,172,285,176,284,177,283,178,281,179,280,182,281,183,279,184,279,183,280,179,279,180,277,179,276,176,277,174,277,172,276,170,275,169,275,168,276,169,275,166,274,166"/>
+    </g>
+    <g onclick="getCountry('NorthKorea')">
+        <title>North Korea</title>
+        <polygon fill="transparent" points="277,161,277,162,274,162,273,165,271,164,269,163,268,162,270,161,268,160,268,158,265,156,264,155,266,153,267,151,267,148,268,148,269,149,272,149,272,148,270,147,272,147,273,145,274,145,273,142,274,143,276,145,276,146,276,149,277,152,276,154,275,155,273,156,273,158,275,159"/>
+    </g>
+    <g onclick="getCountry('Kazakhstan')">
+        <title>Kazakhstan</title>
+        <polygon fill="transparent" points="70,147,74,145,77,147,78,150,80,150,77,135,83,132,91,137,94,140,97,140,101,140,104,143,106,142,106,147,108,146,109,150,111,150,112,151,112,152,114,152,114,151,115,149,117,147,118,146,119,144,121,143,123,144,125,145,125,143,127,142,131,143,134,143,139,143,140,144,141,145,143,146,143,144,144,142,143,141,142,138,141,136,139,134,143,133,146,133,144,132,144,125,147,126,149,127,151,125,149,120,152,120,151,118,152,117,150,114,149,116,146,115,145,113,143,112,141,110,140,109,138,110,135,111,134,108,133,109,132,110,123,100,118,97,119,95,116,97,114,99,112,99,111,97,109,97,105,96,104,94,103,92,101,93,99,92,96,92,94,94,90,95,87,96,81,97,81,100,84,101,82,102,82,104,80,106,82,107,85,108,85,110,83,111,81,110,81,112,79,111,78,109,76,109,76,110,74,109,72,109,71,111,69,110,68,109,69,111,67,111,67,110,65,108,63,107,61,110,61,114,62,116,63,120,62,122,62,125,65,126,67,126,68,128,68,130,68,132,70,133,65,133,64,135,66,136,62,136,62,138,64,138,66,140,66,142,68,143,70,144"/>
+    </g>
+    <g onclick="getCountry('Vietnam')">
+        <title>Vietnam</title>
+        <polygon fill="transparent" points="222,228,224,230,225,228,227,229,227,228,229,228,229,227,230,226,232,228,234,228,234,230,234,232,235,232,236,233,238,233,237,235,236,236,235,237,235,239,234,240,233,243,234,245,236,248,237,250,239,254,242,256,244,259,245,262,246,266,246,270,246,273,246,277,244,279,241,281,240,280,240,282,240,284,237,283,238,286,236,287,234,289,234,284,235,283,234,281,234,280,235,279,237,278,238,279,238,278,237,276,238,275,239,274,241,273,241,269,242,268,240,265,240,263,241,260,239,258,240,257,238,255,237,253,236,252,234,249,233,248,232,246,230,245,228,243,228,241,229,242,231,240,230,238,229,238,229,237,228,236,227,237,225,237,224,235,224,233,223,233,223,232,221,230"/>
+    </g>
+    <g onclick="getCountry('Thailand')">
+        <title>Thailand</title>
+        <polygon fill="transparent" points="216,239,217,238,218,240,218,241,218,242,220,242,221,244,220,247,221,248,220,250,221,251,223,249,224,248,225,249,227,247,229,247,230,249,231,251,231,253,232,255,233,257,234,258,234,261,235,263,234,265,233,264,230,264,229,264,228,265,226,267,227,269,227,271,228,272,227,274,226,272,225,271,222,271,222,268,221,268,219,268,220,269,220,273,219,275,219,278,218,281,218,284,218,286,220,285,221,289,222,294,224,296,225,295,227,298,226,301,226,300,225,301,224,298,223,297,221,297,220,294,218,291,216,291,216,288,216,285,217,282,217,280,218,276,218,273,218,271,217,269,217,266,215,264,214,261,215,259,214,257,215,255,214,253,212,251,211,248,210,247,211,246,211,244,211,242,214,241,215,239"/>
+    </g>
+    <g onclick="getCountry('Malaysia')">
+        <title>Malaysia</title>
+        <polygon fill="transparent" points="228,299,229,300,230,302,231,305,231,308,231,310,231,313,233,314,234,318,233,317,231,319,230,317,226,314,225,312,224,308,223,306,223,304,222,300,222,297,223,298,224,299,224,300,225,301,226,300,226,301,227,299"/>
+        <polygon fill="transparent" points="250,317,250,319,252,321,254,321,256,321,257,319,259,318,262,320,262,319,264,319,265,316,266,314,266,312,267,307,268,306,271,306,272,307,275,306,274,304,276,304,277,303,277,302,275,301,274,300,272,300,272,298,271,296,271,294,269,296,268,299,267,301,266,301,266,302,266,303,266,304,266,307,265,305,264,305,264,306,264,308,263,307,262,306,261,308,260,310,259,312,258,312,255,313,254,315,254,316,254,318,253,318,252,318"/>
+    </g>
+    <g onclick="getCountry('Mongolia')">
+        <title>Mongolia</title>
+        <polygon fill="transparent" points="226,115,227,121,228,123,230,122,232,124,232,121,234,122,237,124,240,127,237,127,234,129,233,128,233,131,231,133,229,132,228,135,224,134,222,134,222,137,225,140,223,141,222,144,219,145,216,145,213,146,210,148,208,148,204,147,200,145,195,144,185,144,183,141,181,138,178,136,175,134,168,134,166,132,167,130,166,128,165,125,162,122,159,122,155,120,154,117,155,116,157,114,160,112,163,111,168,111,170,114,172,114,175,114,177,115,179,113,178,111,176,109,177,107,177,105,180,106,183,107,186,108,187,110,189,112,192,112,193,113,196,112,200,113,203,114,205,116,208,116,211,117,214,116,217,115,217,114,219,112,222,114,224,114"/>
+    </g>
+    <g onclick="getCountry('Afghanistan')">
+        <title>Afghanistan</title>
+        <polygon fill="transparent" points="101,198,105,200,108,199,110,200,116,198,116,196,116,193,119,192,119,191,121,190,122,191,123,190,123,186,123,185,125,184,123,180,126,181,126,179,127,176,126,174,125,172,127,169,132,169,134,166,131,167,131,166,130,166,128,168,126,169,125,167,125,164,124,164,124,163,122,162,121,164,122,165,120,166,119,167,118,167,116,168,115,167,113,167,109,166,109,167,107,167,107,170,106,172,104,173,104,175,102,176,101,174,99,174,99,176,98,179,98,182,99,183,98,185,100,188,100,191,102,192,103,194,102,196"/>
+    </g>
+    <g onclick="getCountry('Iraq')">
+        <title>Iraq</title>
+        <polygon fill="transparent" points="46,167,48,167,50,167,51,168,52,167,53,168,54,170,55,172,56,173,57,173,57,174,58,176,57,176,56,178,56,179,56,181,57,182,58,184,58,185,59,185,61,187,62,187,64,190,63,193,64,193,65,196,66,198,64,197,63,198,61,201,56,201,48,193,43,190,39,189,40,188,39,187,38,183,43,179,44,177,44,175,44,173,44,172,43,170,45,169"/>
+    </g>
+    <g onclick="getCountry('Syria')">
+        <title>Syria</title>
+        <polygon fill="transparent" points="33,188,43,179,44,179,44,176,44,174,43,172,44,170,46,168,46,166,45,167,43,168,42,167,40,169,38,169,36,169,35,168,33,169,32,169,31,169,31,170,31,171,30,172,29,173,29,174,29,175,29,176,30,178,31,178,32,179,31,180,31,181,30,182,30,183,30,184,30,186,31,187"/>
+    </g>
+    <g onclick="getCountry('UAE')">
+        <title>United Arab Emirates</title>
+        <polygon fill="transparent" points="77,222,80,227,88,229,88,227,88,225,88,223,90,223,89,222,89,219,90,220,91,219,90,217,90,216,89,215,88,217,87,219,86,220,85,221,84,222,82,222,80,222,79,223,78,223,78,222"/>
+    </g>
+    <g onclick="getCountry('Oman')">
+        <title>Oman</title>
+        <polygon fill="transparent" points="80,244,82,250,83,254,85,254,86,253,88,253,90,251,90,249,92,249,93,247,93,246,94,245,96,245,96,242,96,240,97,238,97,239,98,238,99,236,100,234,101,230,100,229,99,227,97,225,96,224,93,224,92,222,91,220,90,218,90,217,90,216,90,214,89,214,90,215,90,219,90,220,89,219,89,221,89,222,90,222,90,223,88,223,89,225,88,228,89,231,88,240"/>
+    </g>
+    <g onclick="getCountry('Yemen')">
+        <title>Yemen</title>
+        <polygon fill="transparent" points="54,256,54,258,54,260,55,263,55,266,56,268,56,269,56,271,58,272,60,271,61,271,62,268,65,268,68,267,69,265,71,266,73,263,75,262,79,260,81,258,85,271,85,272,86,273,87,273,89,272,87,271,85,271,81,258,81,256,82,255,84,254,82,251,80,244,72,246,69,248,67,251,67,253,65,252,61,251,57,251,55,251,55,253,54,255"/>
+    </g>
+    <g onclick="getCountry('Jordan')">
+        <title>Jordan</title>
+        <polygon fill="transparent" points="30,186,30,188,30,190,30,192,29,194,29,196,29,199,29,200,32,201,33,199,34,198,36,197,36,196,37,196,34,191,39,189,40,188,38,183,33,188,31,187"/>
+    </g>
+    <g onclick="getCountry('Israel')">
+        <title>Israel</title>
+        <polygon fill="transparent" points="29,199,30,191,28,192,28,188,28,187,29,187,30,186,30,183,29,185,28,184,27,189,26,192,27,196"/>
+    </g>
+    <g onclick="getCountry('Palestine')">
+        <title>Palestine</title>
+        <polygon fill="transparent" points="28,187,29,187,30,188,30,191,29,192,28,192,29,190,28,189"/>
+    </g>
+    <g onclick="getCountry('Lebanon')">
+        <title>Lebanon</title>
+        <polygon fill="transparent" points="28,184,29,184,30,182,31,181,32,180,31,178,30,178,29,179,29,180,28,182"/>
+    </g>
+    <g onclick="getCountry('Qatar')">
+        <title>Qatar</title>
+        <polygon fill="transparent" points="75,219,75,220,77,220,77,218,77,215,76,214,75,215,75,216,74,217"/>
+    </g>
+    <g onclick="getCountry('Bahrain')">
+        <title>Bahrain</title>
+        <polygon fill="transparent" points="74,212,75,213,75,214,74,215,73,214,73,213,73,212"/>
+    </g>
+    <g onclick="getCountry('Cyprus')">
+        <title>Cyprus</title>
+        <polygon fill="transparent" points="21,175,23,175,25,174,24,175,24,176,24,177,22,178,20,178,20,176"/>
+    </g>
+    <g onclick="getCountry('Georgia')">
+        <title>Georgia</title>
+        <polygon fill="transparent" points="36,140,40,141,43,142,46,143,46,144,47,145,49,144,52,145,52,146,54,147,53,148,55,150,55,151,52,149,51,150,47,150,45,149,41,149,42,147,41,144,37,142"/>
+    </g>
+    <g onclick="getCountry('Armenia')">
+        <title>Armenia</title>
+        <polygon fill="transparent" points="47,151,51,150,53,152,52,153,54,154,54,155,53,155,55,157,56,157,56,159,55,160,54,158,54,157,53,157,52,156,51,156,50,155,48,155,48,153,48,152"/>
+    </g>
+    <g onclick="getCountry('Azerbaijan')">
+        <title>Azerbaijan</title>
+        <polygon fill="transparent" points="54,147,55,147,57,150,58,150,59,149,60,147,62,150,63,152,65,153,66,154,64,154,63,156,64,158,63,159,63,160,63,162,62,162,60,160,61,159,60,158,61,158,60,156,59,157,57,159,56,160,56,159,56,157,55,157,53,155,54,155,54,154,52,153,53,152,51,151,51,150,51,149,55,151,55,150,54,148"/>
+        <polygon fill="transparent" points="52,156,53,157,54,157,54,158,55,160,53,159,52,158,51,156"/>
+    </g>
+    <g onclick="getCountry('Uzbekistan')">
+        <title>Uzbekistan</title>
+        <polygon fill="transparent" points="80,150,77,134,83,132,91,137,94,140,97,140,100,140,102,140,104,143,105,143,106,147,107,147,109,151,112,150,112,152,114,153,114,152,115,150,117,147,119,146,117,149,118,149,119,149,119,150,121,150,122,149,123,150,123,151,126,152,125,153,124,153,123,154,122,154,121,154,120,155,120,154,119,153,120,152,119,151,117,152,116,152,117,154,115,154,115,156,115,157,113,157,112,157,112,158,113,159,114,160,115,162,116,163,115,166,115,167,114,167,113,166,111,166,111,165,111,164,109,162,109,163,104,160,102,158,98,156,98,153,96,150,94,150,92,150,91,149,91,147,90,146,88,145,86,144,85,144,86,146,84,145,84,146,83,146,82,147,83,150"/>
+    </g>
+    <g onclick="getCountry('Turkmenistan')">
+        <title>Turkmenistan</title>
+        <polygon fill="transparent" points="70,148,72,146,74,145,77,147,78,150,80,150,83,150,82,147,83,146,84,146,85,144,87,145,88,146,89,145,91,148,91,149,92,150,94,150,96,152,98,155,104,160,108,163,109,163,111,164,111,166,109,165,109,167,107,167,107,171,106,172,103,173,104,175,102,175,100,175,98,174,98,169,95,169,94,168,92,167,92,166,89,165,86,164,86,162,83,163,81,163,80,165,79,166,77,167,77,164,77,160,75,158,74,159,74,157,75,157,75,155,73,155,72,154,72,151,74,152,76,152,77,151,75,149,74,147,72,147,72,148,72,150,71,149"/>
+    </g>
+    <g onclick="getCountry('Tajikistan')">
+        <title>Tajikistan</title>
+        <polygon fill="transparent" points="119,151,120,152,119,153,120,155,118,154,117,155,117,157,120,157,121,158,123,157,124,158,128,158,130,159,130,161,131,161,133,161,134,165,135,166,134,167,133,166,131,167,131,166,130,166,129,167,128,168,126,169,125,168,125,164,124,164,124,163,123,162,122,162,121,164,121,165,119,165,120,167,119,167,118,167,116,168,115,167,115,166,116,164,116,163,115,162,115,161,114,160,113,159,112,158,112,157,115,157,115,156,115,154,116,154,116,152,117,152,118,152"/>
+    </g>
+    <g onclick="getCountry('Kyrgyzstan')">
+        <title>Kyrgyzstan</title>
+        <polygon fill="transparent" points="118,145,119,144,121,143,126,145,125,143,127,142,131,144,131,143,134,143,140,144,141,145,142,145,144,147,141,148,139,149,139,151,136,151,135,153,133,154,133,152,131,153,130,155,129,155,129,156,129,157,126,158,124,158,123,157,121,158,120,157,117,157,117,156,118,154,120,155,120,156,121,156,122,155,120,154,122,154,123,155,124,153,126,152,125,151,124,151,122,150,121,149,121,150,119,150,119,149,117,149,120,146,119,146"/>
+    </g>
+    <g onclick="getCountry('Kuwait')">
+        <title>Kuwait</title>
+        <polygon fill="transparent" points="63,197,65,198,66,199,64,200,65,200,67,203,67,204,65,204,64,202,61,201,62,200,62,198"/>
+    </g>
+    <g onclick="getCountry('Nepal')">
+        <title>Nepal</title>
+        <polygon fill="transparent" points="158,196,160,196,160,197,165,201,166,201,168,203,169,203,170,205,171,205,172,207,174,206,176,207,178,207,178,210,179,211,179,213,177,213,175,213,172,212,170,211,169,209,167,208,165,209,164,208,161,206,159,204,157,203,155,203,156,201,155,199,157,197,158,198"/>
+    </g>
+    <g onclick="getCountry('Bhutan')">
+        <title>Bhutan</title>
+        <polygon fill="transparent" points="184,205,185,205,185,206,187,206,188,206,188,208,189,209,190,208,190,209,190,211,188,211,185,211,184,212,182,211,181,210,181,208,182,206,183,205"/>
+    </g>
+    <g onclick="getCountry('Bangladesh')">
+        <title>Bangladesh</title>
+        <polygon fill="transparent" points="181,213,184,215,185,218,191,218,193,219,192,221,190,223,189,225,190,227,191,227,192,224,193,227,195,231,195,235,194,234,193,235,192,230,191,228,190,229,188,225,188,228,189,231,188,232,185,232,183,227,182,224,183,222,182,222,180,220,181,218,183,218,182,217,180,216,180,214"/>
+    </g>
+    <g onclick="getCountry('Myanmar')">
+        <title>Myanmar</title>
+        <polygon fill="transparent" points="204,204,207,208,208,208,209,213,210,215,209,216,207,218,207,221,208,223,211,222,211,224,212,226,214,227,213,231,215,232,216,233,216,234,217,234,219,233,219,234,218,236,217,237,217,238,216,238,215,239,214,240,214,241,212,241,211,241,210,242,210,245,211,246,210,246,210,247,211,249,213,252,214,254,214,256,215,255,215,257,214,257,215,260,214,261,214,262,215,264,217,266,217,269,217,271,218,272,218,275,218,277,217,279,217,281,216,282,216,280,216,277,216,274,216,271,215,268,214,265,212,261,212,258,211,255,210,252,209,251,209,253,208,255,207,254,207,256,205,258,203,258,201,257,202,251,201,246,199,245,199,243,199,241,197,240,196,238,195,237,194,236,194,234,195,234,195,231,195,231,196,232,196,230,195,228,196,227,196,225,195,223,198,223,199,218,198,218,198,217,199,216,200,215,199,212,201,209,203,209,204,210,203,208,204,206"/>
+    </g>
+    <g onclick="getCountry('Laos')">
+        <title>Laos</title>
+        <polygon fill="transparent" points="220,230,221,230,223,233,224,233,224,235,225,237,226,237,228,236,229,237,229,238,231,239,230,241,228,241,228,243,230,245,232,246,232,247,233,248,235,252,237,253,237,255,240,257,239,258,240,259,240,260,240,261,241,263,240,263,239,264,237,263,236,264,237,266,235,265,234,264,235,263,235,261,235,258,234,257,232,255,232,253,231,251,229,247,227,247,226,249,225,249,223,248,222,249,221,251,220,250,221,248,220,247,221,244,220,242,219,242,218,242,218,241,218,239,217,239,217,237,218,235,219,234,220,235,221,235,221,233"/>
+    </g>
+    <g onclick="getCountry('Cambodia')">
+        <title>Cambodia</title>
+        <polygon fill="transparent" points="238,263,239,264,240,263,240,264,240,265,241,268,241,270,241,273,240,274,238,274,238,275,237,275,237,276,237,277,238,278,238,279,237,278,235,279,234,280,233,281,231,280,231,278,230,278,230,279,229,279,229,277,228,273,228,272,227,271,226,267,228,264,233,264,234,265,235,265,236,266,237,265,236,264"/>
+    </g>
+    <g onclick="getCountry('SriLanka')">
+        <title>Sri Lanka</title>
+        <polygon fill="transparent" points="163,284,166,287,167,290,168,292,168,295,168,298,165,300,163,299,163,295,162,291,163,287"/>
+    </g>
+    <g onclick="getCountry('Maldives')">
+        <title>Maldives</title>
+        <polygon fill="transparent" points="145,304,146,305,146,306,145,307,144,307,143,306,144,304"/>
+    </g>
+    <g onclick="getCountry('Singapore')">
+        <title>Singapore</title>
+        <polygon fill="transparent" points="233,318,234,319,234,320,233,321,232,320,232,319"/>
+    </g>
+    <g onclick="getCountry('Philippines')">
+        <title>Philippines</title>
+        <polygon fill="transparent" points="276,246,278,246,280,247,281,246,281,249,281,251,282,252,282,256,280,257,280,258,280,260,281,262,282,264,283,265,284,264,285,264,286,266,288,266,288,265,290,266,290,267,287,267,289,269,289,271,291,272,292,272,293,273,294,276,295,278,292,278,293,280,293,281,294,283,296,284,297,286,297,288,297,289,297,291,298,293,298,295,297,298,297,296,296,294,295,296,295,298,295,301,293,300,291,298,290,295,291,294,291,292,289,292,289,294,287,294,287,292,286,294,286,297,285,298,284,297,285,295,285,292,287,290,287,289,288,288,289,288,290,291,291,289,293,289,292,286,295,287,294,284,293,283,291,284,290,284,288,286,287,287,286,285,285,283,286,282,286,281,285,280,284,281,283,279,283,275,286,276,287,276,287,278,288,279,288,283,289,277,291,278,290,276,292,275,291,274,289,275,287,273,287,272,288,271,287,270,287,268,284,266,285,269,284,268,283,269,282,271,281,273,278,274,277,278,278,280,275,283,274,286,271,290,271,287,273,284,276,280,277,278,277,274,277,273,281,273,280,272,279,270,277,268,280,267,279,266,278,265,280,263,278,262,278,264,277,261,275,256,276,257,277,257,276,254,277,252,276,250"/>
+    </g>
+    <g onclick="getCountry('TimorLeste')">
+        <title>Timor-Leste</title>
+        <polygon fill="transparent" points="293,365,296,363,299,362,300,361,299,360,298,361,297,361,295,361,293,362,293,363,292,363,290,364,291,365,291,364,292,363,293,363,293,364"/>
+    </g>
 </svg>
 
 </div>
@@ -661,7 +849,7 @@ Taiwan: "Taiwan",
 Kazakhstan: "Kazakhstan",
 Cambodia: "Cambodia",
 Jordan: "Jordan",
-UAE: "UAE",
+UAE: "United Arab Emirates",
 Tajikistan: "Tajikistan",
 Azerbaijan: "Azerbaijan",
 Israel: "Israel",
@@ -762,7 +950,7 @@ Uzbekistan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Flag_of_Uz
 Malaysia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Flag_of_Malaysia.svg/1280px-Flag_of_Malaysia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
 SaudiArabia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/1280px-Flag_of_Saudi_Arabia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
 Nepal: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_Nepal.svg/1280px-Flag_of_Nepal.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-NorthKorea: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_North_Korea_%28Naenara_Oct_2026%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+NorthKorea: "https://upload.wikimedia.org/wikipedia/commons/4/4d/Flag_of_North_Korea_%282026%E2%80%93present%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
 Syria: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_Syria_%282025-%29.svg/1280px-Flag_of_Syria_%282025-%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
 SriLanka: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/1280px-Flag_of_Sri_Lanka.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
 Taiwan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Flag_of_the_Republic_of_China.svg/1280px-Flag_of_the_Republic_of_China.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -811,13 +999,16 @@ Brunei: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_Brunei
         Turkeyimg1: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzh7pUUdqRd7fa6ov6uHmuwxyDk4lO1H2eAFd8oDHBAeyXto1gKAS2PUYo&s=10`, Turkeyimg2: `https://www.advantour.com/img/turkey/images/ankara.jpg`, Turkeyimg3: `https://images.trvl-media.com/place/1665/92957a58-1388-450c-a156-382858107f84.jpg`, Turkeyimg4: `https://storage.googleapis.com/goturkiye-tga-local/goturkiye-content-blog-cultural-capital-of-the-turkish--4.webp`, Turkeyimg5: `https://cdnp.flypgs.com/files/Sehirler-long-tail/Adana/adana.jpg`, Turkeyimg6: `https://media.cntravellerme.com/photos/695223786f14093b1cfa998c/3:2/w_1902,h_1268,c_limit/Screenshot%202025-12-29%20at%2010.45.03%E2%80%AFAM.png`, 
         India1: `Mumbai<p style="font-size:12px;margin-top:-5px;">मुंबई</p>`, India2: `Delhi<p style="font-size:12px;margin-top:-5px;">दिल्ली</p>`, India3: `Kolkata<p style="font-size:12px;margin-top:-5px;">কলকাতা</p>`, India4: `Chennai<p style="font-size:12px;margin-top:-5px;">சென்னை</p>`, India5: `Bengaluru<p style="font-size:12px;margin-top:-5px;">ಬೆಂಗಳೂರು</p>`, India6: `Hyderabad<p style="font-size:12px;margin-top:-5px;">హైదరాబాద్</p>`, 
         Indiaimg1: `https://images.tourscanner.com/wp-content/uploads/2022/07/fun-and-unusual-things-to-do-in-Mumbai.jpg`, Indiaimg2: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfDI6UgicYp0t_TBDbrOG2hFsJNDBmUHZpxgbOdACbUcG8bf66niRD6yBg&s=10`, Indiaimg3: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS01edsW5VewSMVdYT3c-0xm2s3m5cHjwJil4w4pJMQwhRTEYh9Q-2TW0Q&s=10`, Indiaimg4: `https://www.agoda.com/wp-content/uploads/2024/03/Chennai-India-1049x700.jpg`, Indiaimg5: `https://aem-all.accor.com/content/dam/destinations/asia-and-middle-east/in/bangalore/aja_p_6802-88.jpg`, Indiaimg6: `https://www.cathaypacific.com/content/dam/focal-point/cx/inspiration/2024/12/The_top_8_places_to_visit_in_Hyderabad-Hyderabad_Blues-Amith_Nag_Photography-Gettyimages-HERO.renditionimage.900.600.jpg`, 
-        };
+        China1: `Shanghai<p style="font-size:12px;margin-top:-5px;">上海</p>`, China2: `Beijing<p style="font-size:12px;margin-top:-5px;">北京</p>`, China3: `Shenzhen<p style="font-size:12px;margin-top:-5px;">深圳</p>`, China4: `Guangzhou<p style="font-size:12px;margin-top:-5px;">廣州</p>`, China5: `Chengdu<p style="font-size:12px;margin-top:-5px;">成都</p>`, China6: `Tianjin<p style="font-size:12px;margin-top:-5px;">天津</p>`, 
+        Chinaimg1: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmx4OPE2Ps6XpX8k5QNPTliGigDE7TuryRNFEKHBK3kDfs--knLHYYpziE&s=10`, Chinaimg2: `https://media.istockphoto.com/id/2223537747/photo/beijing-city-skyline.jpg?s=612x612&w=0&k=20&c=yNJR53XdbrzBUdrf2hU15yHOJNyBWBE9YqNeTT7A75U=`, Chinaimg3: `https://www.fabionodariphoto.com/wp-content/uploads/2023/05/shenzhen-travel-guide-1.jpg`, Chinaimg4: `https://www.revigorate.com/images/landscape-of-urban-architecture-guangzhou-china.jpg`, Chinaimg5: `https://www.fabionodariphoto.com/wp-content/uploads/2022/03/chengdu-anshun-bridge.jpg`, Chinaimg6: `https://media.istockphoto.com/id/2253905977/photo/aerial-night-view-of-the-tianjin-eye-ferris-wheel-over-the-haihe-river-in-tianjin-china.jpg?s=612x612&w=0&k=20&c=wvZZUorwW5MltsvDIpijxcXirj96tsrFaGisPrlSQ7c=`, 
+    };
     let etymology = {
         Russia: `The word <i>Russia</i> almost certainly comes from the word <i>Rus</i>. But we have not yet been able to figure out where the word <i>Rus</i> originates. The most popular theory is that it comes from the <i>Vikings</i>, and specifically the <i>Varangians</i>, a group of Norse warriors who are thought to have first settled and ruled a Slavic settlement in Eastern Europe. They are thought to have established the <i>Kievan Rus</i>, one of the first kingdoms we know of in Eastern Europe, situated in what is now <country onclick="getCountry('Ukraine')">Ukraine</country> and Russia. Some believe the word <i>Rus</i> might have come from the <i>Ros river</i>, a tributary of the <i>Dnieper river</i>, a major river in that area. <i>Russia</i>, or <b>Россия</b> (<i>Rossiya</i>) in Russian, just means <i>land of the Rus</i>.`,
         Russiaimg: `https://upload.wikimedia.org/wikipedia/commons/f/f1/Location_of_Kyivan_Rus.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original`,
         Turkey: `Türkiye, formerly Turkey, is obviously <i>not</i> named after the bird, turkey. During the middle ages, in the times of the great <i>Ottoman Empire</i> based in today's Türkiye, the empire was often alternatively called the <i>Turkish Empire</i>. The English name comes from the Latin <i>Turquia</i>, named after the ancient <i>Türk</i> tribe that inhabited the land. Linguists have a few theories of where the word <i>Türk</i> comes from. The <i>Turkic people</i> originated from Central Asia, in areas like today's Kazakhstan, Mongolia, and western China. The origin of the word might be there, with a term similar to <i>türk</i> being given to the people living in the mountains of northwestern China: the Altai mountains. It is said to be derived from the ancient Chinese word for <i>helmet</i>, describing the shape of the mountain the Chinese worked in. In 2022, Turkey officially changed its name to Türkiye as a name that better represents Turkish culture, and for it to not be associated with the English name of the bird, although the name Turkey is still often used in everyday language.`,
         Turkeyimg: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0a4lOliQFd0yPrFWunV50pgH9pBOA9Mk76b1p4LlbLA&s=10`,
-    
+        India: `The English word for <i>India</i> comes from borrowed words from multiple languages, starting from Sanskrit. Their word for what is today the <i>Indus River</i> was <i>Sindhu</i>, which is still the Hindi name for the river. This is also the namesake for the <i>Sindh</i> region in <country onclick="getCountry('Pakistan')">Pakistan</country>, through which the Indus river flows. As the word <i>Sindhu</i> travelled to Europe through the Persians and Arabs, their word, or pronunciation of it was <i>Hindu</i>. This is also the namesake of an alternative Hindi name for India, <i>Hindustan</i>, meaning <i>land of the Hindu</i>. From there, the Greeks got the word <i>Indus</i>, which, of course, is the English name for the <i>Indus River</i>. <i>India</i> was the given name for the land or region near the Indus River.<br><br>The primary Hindi word for India is <i>Bharat</i>. It comes from the legendary king <i>Bharat</i>, one of the first rulers of the land in many sacred texts.`,
+        Indiaimg: `https://i.pinimg.com/736x/87/08/4a/87084afeaf818321df503372bcae9282.jpg`,
         };
     let languages = {
         Russia: `The only official language of the country of Russia is <i>Russian</i>, although because of its massive size, there are several more regional languages and hundreds of dialects, a lot of which are official in its republics (subdivisions). Russian is an <i>Indo-European</i> language of the <i>Slavic Language Branch</i>. It is written in the <i>Cyrillic</i> script, a script based on the Greek alphabet, designed by St. Cyril for Slavic languages, and promoted by missionaries across the Slavic world. A lot of Cyrillic alphabets resemble the Latin alphabet, but their representative sounds are completely different. The the Russian alphabet contains more letters than the English alphabet. The Russian language is based on, and influenced heavily by, a language called <i>Old Church Slavonic</i>, which is the ancestral language for several Slavic languages. Some popular regional languages include <i>Tatar</i> of the subdivision of <i>Tatarstan</i>, <i>Yakut</i> spoken mainly in the <i>Sakha Republic</i>, and <i>Chechen</i>, spoken in the northern Caucasus region. There are more than 20 regional official languages in Russia. All of these regional languages also come from completely different language families, like <i>Uralic</i> or <i>Turkic</i>, so their sounds and grammatical structures are completely different, and are not at all intellegible!`,
@@ -868,7 +1059,7 @@ Brunei: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_Brunei
         </tr>
         `,
         India: `The official languages of India are English and <i>Hindi</i>, which is the most spoken language in the country. However, the regional languages in all corners of the country are often spoken and used a lot more than Hindi. Almost each of India's states has at least one, if not more, of its own languages. <i>Hindi</i> is used as a lingua franca mostly in the northern half of the country. Hindi is an <i>Indo-European language</i>; one of the easternmost in the language family. It originates in the ancient language of <i>Sanskrit</i>, which has been one of the main spoken languages on the land for 3 millenia. As centuries passed, Sanskrit began to simplify into languages known as the <i>Prakit languages</i>, which eventually lead to Hindi. However, over the past 1000 years, Hindi has been heavily influenced by Persian and Arabic, brought to the land during the <i>Sultanate period</i>, with centuries of Islamic rule in Northern India. The Sultanate period ended during the 16th century, when it was defeated by the <i>Mughals</i>: descendants of the <i>Mongols</i> with Mongol and Turkic origin. They continued to rule the land for roughly another 300 years, before the Britsh colonized India, leading to the land being under foreign rule for almost a millenium. All of the centuries under Islamic rule heavily influenced Hindi vocabulary, and made the language distinct from its ancestor, Sanskrit. However, Hindi is still written in the <i>Devanagari script</i>, the same script as Sanskrit. Many present-day Indian languages alongside Hindi are written in the Devanagari script, or ancient related scrips to it. It consists of about 33-36 consonants, and 13-15 vowel sounds, which vary based on the language being written.<br><br>Aside from Hindi, most of India's states have their own spoken regional languages, which are often used more than Hindi. <i>Marathi</i> is commonly used in the state of Maharashtra, being the regional language of major cities like Mumbai or Pune. It uses the Devanagari script. <i>Punjabi</i> is spoken in the region of Punjab; both the Indian and Pakistani parts. <i>Bengali</i> is spoken in the region of Bengal, split between the indian state of West Bengal and the country of <country onclick="getCountry('Bangladesh')">Bangladesh</country>. Each of these languages use scripts that are considered ancient "cousins" of the Devanagari script. However, in southern India, the languages are completely different, using a completely different script, and coming from a distinct language family: the <i>Dravidian language family</i>. These languages include <i>Tamil</i>, <i>Telugu</i>, <i>Kannada</i>, and <i>Malayalam</i>. These 4 languages are somewhat intellegible, but evolved independently, mainly because of not having too much foreign influence.`,
-        Indiaimg: "",
+        Indiaimg: "https://ecampusontario.pressbooks.pub/app/uploads/sites/3039/2023/04/CulturalDiversity_India.jpg",
         Indiatable: `
         <tr>
             <th>English</th>
@@ -994,32 +1185,32 @@ function back() {
     <div id="cities1" class="cities1">
         <img id="cityimg1" class="cityimgs" src="https://img.static-kl.com/transform/b6441e54-1d2c-416b-a906-0e669e194710/">
         <h3 id="city1">Jakarta</h3>
-        <p id="desc1">Located on the island of Java, the most populous island in the world, Jakarta is the capital of Indonesia and the most populous city in Asia</p>
+        <p id="desc1">The capital of Indonesia, and the most populous and fastest growing cities in the world!</p>
     </div>
     <div id="cities2" class="cities2">
         <img id="cityimg2" class="cityimgs" src="https://static.vecteezy.com/system/resources/previews/028/244/386/large_2x/a-view-of-the-city-skyline-from-a-high-rise-building-in-dhaka-bangladesh-photo.jpg">
         <h3 id="city2">Dhaka<p style="margin-bottom:-11px;font-size:12px;margin-top:-5px;">ঢাকা</p></h3>
-        <p id="desc2">The capital and, by far, the largest city of Bangladesh, and the most populous Bengali-speaking city in the world</p>
+        <p id="desc2">The capital of Bangladesh and the largest city of the Bengali world</p>
     </div>
      <div id="cities3" class="cities3">
         <img  id="cityimg3" class="cityimgs" src="https://www.advantour.com/img/japan/images/tokyo.jpg">
         <h3 id="city3">Tokyo<p style="margin-bottom:-14px;font-size:12px;margin-top:-5px;">東京</p></h3>
-        <p id="desc3">Home to more than 30 million people, Tokyo is the capital of Japan and home to the scenic Mount Fuji.</p>
+        <p id="desc3">The capital of Japan, with a population comparable with Canada, home to the scenic Mount Fuji.</p>
     </div>
      <div id="cities4" class="cities4">
         <img  id="cityimg4" class="cityimgs" src="https://cdn.britannica.com/37/189837-050-F0AF383E/New-Delhi-India-War-Memorial-arch-Sir.jpg">
         <h3 id="city4">Delhi<p style="margin-bottom:-11px;font-size:12px;margin-top:-5px;">दिल्ली</p></h3>
-        <p id="desc4">Often mistaken for the capital of <abbr title="India"><b style="cursor:pointer;" onclick="getCountry('India')">India</b></abbr>, which is New Delhi. Delhi is the largest city in India, home to about 30 million people.</p>
+        <p id="desc4">The historical capital city of almost every empire that has ever ruled India</p>
     </div>
      <div id="cities5" class="cities5">
         <img id="cityimg5"  class="cityimgs" src="https://www.grayline.com/wp-content/uploads/2026/02/shutterstock_1488846827-scaled.jpg">
         <h3 id="city5">Shanghai<p style="margin-bottom:-14px;font-size:12px;margin-top:-5px;">上海</p></h3>
-        <p id="desc5">One of the largest cities in <abbr title="China"><b style="cursor:pointer;" onclick="getCountry('China')">China</b></abbr>, and the country's global financial hub.</p>
+        <p id="desc5">One of China's largest cities, and the world's economical hub</p>
     </div>
      <div id="cities6" class="cities6">
         <img id="cityimg6"  class="cityimgs" src="https://www.revigorate.com/images/landscape-of-urban-architecture-guangzhou-china.jpg">
         <h3 id="city6">Guangzhou<p style="margin-bottom:-14px;font-size:12px;margin-top:-5px;">廣州</p></h3>
-        <p id="desc6">Located on the Pearl River Delta, it is the largest of the cities in the largest urban agglomeration in the world.</p>
+        <p id="desc6">The largest of the cities in the largest urban agglomeration in the world!</p>
     </div>
 </div>
 </div>
@@ -1081,23 +1272,21 @@ function back() {
 33: "230,800",
 34: "469,930",
 35: "191,801",
-36: "1,073",
-37: "744",
-38: "10,230",
-39: "6,000",
-40: "309,500",
-41: "17,818",
-42: "69,700",
-43: "1,553,556",
-44: "11,586",
-45: "28,203",
-46: "760",
-47: "14,874",
-48: "9,241",
-49: "38,394",
-50: "33",
-51: "298",
-52: "5,265",
+36: "744",
+37: "10,230",
+38: "6,000",
+39: "309,500",
+40: "17,818",
+41: "69,700",
+42: "1,553,556",
+43: "11,586",
+44: "28,203",
+45: "760",
+46: "14,874",
+47: "9,241",
+48: "38,394",
+49: "298",
+50: "5,265",
     };
     let pop = {
        1: "1,476,625,576",
@@ -1135,23 +1324,21 @@ function back() {
 33: "7,974,018",
 34: "7,736,632",
 35: "7,400,464",
-36: "7,378,602",
-37: "5,905,748",
-38: "5,897,467",
-39: "5,692,790",
-40: "5,671,458",
-41: "5,102,773",
-42: "3,804,642",
-43: "3,556,798",
-44: "3,173,559",
-45: "2,930,915",
-46: "1,675,572",
-47: "1,436,923",
-48: "1,382,334",
-49: "802,214",
-50: "723,188",
-51: "531,517",
-52: "469,775",
+36: "5,905,748",
+37: "5,897,467",
+38: "5,692,790",
+39: "5,671,458",
+40: "5,102,773",
+41: "3,804,642",
+42: "3,556,798",
+43: "3,173,559",
+44: "2,930,915",
+45: "1,675,572",
+46: "1,436,923",
+47: "1,382,334",
+48: "802,214",
+49: "531,517",
+50: "469,775",
     };
     let names = {
       1: "India",
@@ -1189,23 +1376,21 @@ function back() {
 33: "Laos",
 34: "Turkmenistan",
 35: "Kyrgyzstan",
-36: "Hong Kong",
-37: "Singapore",
-38: "Lebanon",
-39: "Palestine",
-40: "Oman",
-41: "Kuwait",
-42: "Georgia",
-43: "Mongolia",
-44: "Qatar",
-45: "Armenia",
-46: "Bahrain",
-47: "Timor-Leste",
-48: "Cyprus",
-49: "Bhutan",
-50: "Macao",
-51: "Maldives",
-52: "Brunei",
+36: "Singapore",
+37: "Lebanon",
+38: "Palestine",
+39: "Oman",
+40: "Kuwait",
+41: "Georgia",
+42: "Mongolia",
+43: "Qatar",
+44: "Armenia",
+45: "Bahrain",
+46: "Timor-Leste",
+47: "Cyprus",
+48: "Bhutan",
+49: "Maldives",
+50: "Brunei",
     };
     let dens = {
        1: "497",
@@ -1243,23 +1428,21 @@ function back() {
 33: "35",
 34: "16",
 35: "39",
-36: "6,877",
-37: "7,935",
-38: "576",
-39: "949",
-40: "18",
-41: "286",
-42: "55",
-43: "2",
-44: "274",
-45: "104",
-46: "2,205",
-47: "97",
-48: "150",
-49: "21",
-50: "21,981",
-51: "1,784",
-52: "89",
+36: "7,935",
+37: "576",
+38: "949",
+39: "18",
+40: "286",
+41: "55",
+42: "2",
+43: "274",
+44: "104",
+45: "2,205",
+46: "97",
+47: "150",
+48: "21",
+49: "1,784",
+50: "89",
     };
     let countrynames = {
        1: "India",
@@ -1297,23 +1480,21 @@ function back() {
 33: "Laos",
 34: "Turkmenistan",
 35: "Kyrgyzstan",
-36: "HongKong",
-37: "Singapore",
-38: "Lebanon",
-39: "Palestine",
-40: "Oman",
-41: "Kuwait",
-42: "Georgia",
-43: "Mongolia",
-44: "Qatar",
-45: "Armenia",
-46: "Bahrain",
-47: "TimorLeste",
-48: "Cyprus",
-49: "Bhutan",
-50: "Macao",
-51: "Maldives",
-52: "Brunei",
+36: "Singapore",
+37: "Lebanon",
+38: "Palestine",
+39: "Oman",
+40: "Kuwait",
+41: "Georgia",
+42: "Mongolia",
+43: "Qatar",
+44: "Armenia",
+45: "Bahrain",
+46: "TimorLeste",
+47: "Cyprus",
+48: "Bhutan",
+49: "Maldives",
+50: "Brunei",
     };
     let gdppc = {
         
@@ -1323,14 +1504,14 @@ function back() {
     };
     let tr = "";
     let i = 1;
-    while (i < 52) {
+    while (i < 51) {
         tr += `<tr id="` + i + `">
      </tr>`;
      i++;
     };
     document.getElementById('list').innerHTML += tr;
     let n = 1;
-    while (n < 52) {
+    while (n < 51) {
         document.getElementById(n).innerHTML = `<td>` + n + `</td>
         <td id="names" onclick="getCountry('` + countrynames[n] + `')" style="text-align:left;cursor:pointer;" width="19%"><a href="#back" style="text-decoration:none;">` + names[n] + `</a></td>
         <td width="16%">` + pop[n] + `</td>
