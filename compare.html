@@ -71,32 +71,33 @@
 <br><br><br>
 <div class="section" style="margin-left:15vw;margin-right:15vw;">
     <div class="lefts">
-        <h1>Canada</h1>
+        <h1>Canada</h1><hr>
         <div style="width:70vw">
             <h2 style="text-align:center">Population</h2>
         </div>
         <div style="margin-left:vw;">
             <h2 id="pop1">41,000,000</h2>
             <p id="eqnpop" class="equation"></p>
-        </div>
+        </div><hr>
         <div style="width:70vw">
             <h2 style="text-align:center">Land Area (km2)</h2>
         </div>
         <div style="margin-left:vw;">
             <h2 id="area1">9,980,000</h2>
             <p id="eqnarea" class="equation"></p>
-        </div>
+        </div><hr>
+        
     </div>
     <div style="text-align:right;" class="rights">
-        <h1>India</h1>
+        <h1>India</h1><hr>
         <div><h2 style="color:rgb(14, 18, 29)">.</h2></div>
         <div style="margin-right:vw;">
             <h2 id="pop2">1,400,000,000</h2>
-        </div>
+        </div><hr>
         <div><h2 style="color:rgb(14, 18, 29)">.</h2></div>
         <div style="margin-right:vw;">
             <h2 id="area2">3,200,000</h2>
-        </div>
+        </div><hr>
     </div>
 <script>
     let pop1 = document.getElementById('pop1').innerHTML;
@@ -107,18 +108,26 @@
         if (tonum1 - tonum2 < 1000000) {
             document.getElementById('eqnpop').innerHTML = "≈";
             document.getElementById('eqnpop').style = "float:left;margin-left:34vw;margin-top:-55px;margin-bottom:-5px;text-align:center;font-size:25px;background-color:rgb(18, 89, 143);border-radius:100000px;padding-left:8px;padding-right:8px;";
+            document.getElementById('pop1').style = "color:rgb(18, 89, 143);";
+            document.getElementById('pop2').style = "color:rgb(18, 89, 143);";
         } else {
         document.getElementById('eqnpop').innerHTML = ">";
         document.getElementById('eqnpop').style = "float:left;margin-left:34vw;margin-top:-55px;margin-bottom:-5px;text-align:center;font-size:25px;background-color:rgb(18, 143, 87);border-radius:100000px;padding-left:8px;padding-right:8px;";
+        document.getElementById('pop1').style = "color:rgb(18, 143, 87);";
+        document.getElementById('pop2').style = "color:rgb(240, 26, 55);";
         };
     } else {
         if (tonum2 - tonum1 < 1000000) {
             document.getElementById('eqnpop').innerHTML = "≈";
             document.getElementById('eqnpop').style = "float:left;margin-left:34vw;margin-top:-55px;margin-bottom:-5px;text-align:center;font-size:25px;background-color:rgb(18, 89, 143);border-radius:100000px;padding-left:8px;padding-right:8px;";
+            document.getElementById('pop1').style = "color:rgb(18, 89, 143);";
+            document.getElementById('pop2').style = "color:rgb(18, 89, 143);";
         } else {
         document.getElementById('eqnpop').innerHTML = "<";
         document.getElementById('eqnpop').style = "float:left;margin-left:34vw;margin-top:-55px;margin-bottom:-5px;text-align:center;font-size:25px;background-color:rgb(240, 26, 55);border-radius:100000px;padding-left:8px;padding-right:8px;";
-        };
+        document.getElementById('pop2').style = "color:rgb(18, 143, 87);";
+        document.getElementById('pop1').style = "color:rgb(240, 26, 55);";
+    };
     };
         let area1 = document.getElementById('area1').innerHTML;
     let area2 = document.getElementById('area2').innerHTML;
@@ -128,18 +137,26 @@
         if (arean1 - arean2 < 1000000) {
             document.getElementById('eqnarea').innerHTML = "≈";
             document.getElementById('eqnarea').style = "float:left;margin-left:34vw;margin-top:-55px;margin-bottom:-5px;text-align:center;font-size:25px;background-color:rgb(18, 89, 143);border-radius:100000px;padding-left:8px;padding-right:8px;";
+            document.getElementById('area1').style = "color:rgb(18, 89, 143);";
+            document.getElementById('area2').style = "color:rgb(18, 89, 143);";
         } else {
         document.getElementById('eqnarea').innerHTML = ">";
         document.getElementById('eqnarea').style = "float:left;margin-left:34vw;margin-top:-55px;margin-bottom:-5px;text-align:center;font-size:25px;background-color:rgb(18, 143, 87);border-radius:100000px;padding-left:8px;padding-right:8px;";
-        };
+        document.getElementById('area1').style = "color:rgb(18, 143, 87);";
+        document.getElementById('area2').style = "color:rgb(240, 26, 55);";
+    };
     } else {
         if (arean2 - arean1 < 50000) {
             document.getElementById('eqnarea').innerHTML = "≈";
             document.getElementById('eqnarea').style = "float:left;margin-left:34vw;margin-top:-55px;margin-bottom:-5px;text-align:center;font-size:25px;background-color:rgb(18, 89, 143);border-radius:100000px;padding-left:8px;padding-right:8px;";
+            document.getElementById('area1').style = "color:rgb(18, 89, 143);";
+            document.getElementById('area2').style = "color:rgb(18, 89, 143);";
         } else {
         document.getElementById('eqnarea').innerHTML = "<";
         document.getElementById('eqnarea').style = "float:left;margin-left:34vw;margin-top:-55px;margin-bottom:-5px;text-align:center;font-size:25px;background-color:rgb(240, 26, 55);border-radius:100000px;padding-left:8px;padding-right:8px;";
-        };
+        document.getElementById('area2').style = "color:rgb(18, 143, 87);";
+        document.getElementById('area1').style = "color:rgb(240, 26, 55);";
+    };
     };
     
 </script>

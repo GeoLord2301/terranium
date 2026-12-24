@@ -118,3 +118,22 @@
 <a href="#top" style="color:white;text-decoration:none;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;"><b>Back to Top</b></a>
 </body>
 </html>
+
+
+<!-- ts gonna be hard to implement :(
+
+Open a new window and run getCountry() function on its page:
+
+<a href="europe.html" onclick="openAndRun(event)">Open Page & Run Function</a>
+<script>
+  function openAndRun(event) {
+    event.preventDefault(); // Stop normal link behavior
+    const newWindow = window.open('europe.html', '_blank');
+    
+    // Wait for the new window to load, then call its function
+    newWindow.addEventListener('load', () => {
+      newWindow.getCountry('France'); 
+    });
+  }
+
+</script> -->
