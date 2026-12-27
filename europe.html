@@ -694,12 +694,14 @@ richest continents on the planet. It is also, by far, the most visited continent
 
 
     <div class="rights imagediv">
-    <img id="geoimg" style="max-height:100vh" class="image" src="https://www.travelandleisure.com/thmb/H5dJy0Io4SP3-eVtMjIap3__iRk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-bacharach-germany-BEAUTEURO0525-1e9642ff13c34bf4a9a6d9e04d8b0fe7.jpg">
+    <img id="geoimg" style="max-height:100vh" class="image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRchDcKQbvaHFZORoHpeBh6IapHbd6r4BRMtsZ8qyT3tj1cG2ooy3eql5o&s=10">
 </div>
 </div>
 <script>
 
 function getCountry(countryname) {
+    const nolangs = ['Czechia', 'Iceland', 'Sweden', 'Finland', 'Austria', 'Switzerland', 'Hungary', 'Croatia', 'Serbia', 'Romania', 'Albania', 'Denmark', ];
+    const nothing = ['Cyprus', 'Estonia', 'Latvia', 'Lithuania', 'Belarus', 'Slovakia', 'Slovenia', 'Moldova', 'BosniaAndHerzegovina', 'Montenegro', 'Kosovo', 'NorthMacedonia', 'Bulgaria', 'Luxembourg', 'Liechtenstein', 'Andorra', 'Monaco', 'VaticanCity', 'SanMarino', 'Malta', ''];
     let area = {
        Russia: "16,377,742",
 Turkey: "769,632",
@@ -1607,6 +1609,17 @@ document.getElementById('etymimg').setAttribute("src", etymology[countryname + "
 document.getElementById('languages').innerHTML = languages[countryname];
 document.getElementById('langs').innerHTML = languages[countryname + "table"];
 document.getElementById('langimg').setAttribute("src", languages[countryname + "img"]);
+if (nothing.includes(countryname)) {
+document.getElementById('langetym').innerHTML = '';
+document.getElementById('languagesinfo').innerHTML = '';
+document.getElementById('cities').innerHTML = '';
+document.getElementById('geoinfo').innerHTML = 'Nothing here yet... explore more countries in <a href="europe.html">Europe</a>';
+};
+if (nolangs.includes(countryname)) {
+document.getElementById('cities').innerHTML = 'More on Languages, Etymology, and Cultures to come soon... explore more countries in <a href="europe.html">Europe</a>';
+document.getElementById('langetym').innerHTML = '';
+document.getElementById('languagesinfo').innerHTML = '';
+};
 
 }
 
@@ -2054,8 +2067,9 @@ function back() {
     <img style="border-bottom-left-radius:0px;max-height:100vh;" id="etymimg" class="image" src="https://images.ctfassets.net/q60gmaba8x5v/13bykKJqb3ykw5kLw6fCYI/451fd89ba47dcca675bd90d541bef844/__1987_wurde_die_Akropolis_Athens_Teil_des_UNESCO-Welterbes._22.jpg">
 </div>
 </div>
-<hr style="margin-top:-1px;margin-bottom:-0px;">
-<div class="section">
+
+<div id="languagesinfo" class="section">
+    <hr style="margin-top:-1px;margin-bottom:-0px;">
 <div class="lefts">
     <h2><mark style="color:white;padding:10px;border-radius:10px;background-color:rgb(230, 20, 58)">Languages</mark></h2>
     <p id="languages" style="font-size:18px;">Amongst all major language families, most European languages come from the <i>Indo-European</i> language family, with some, like Finnish, Hungarian, and Estonian, from the <i>Uralic</i> family. The Indo-European family is said to have originated around the Caucasus and Central Asia regions, and its easternmost languages include Hindi and Persian. The Indo-European family branched out into sub-families in different regions of Europe, the major ones being the <i>Romance Languages</i> (Latin, Italian, Spanish, French), the <i>Germanic Languages</i> (English, German, Dutch), the <i>Slavic Languages</i> (Russian, Polish, Ukrainian), <i>Celtic Languages</i> (Irish, Welsh), and many more. Over the millenia, some languages were influenced by geography and politics. For example, Spanish, despite being a Romance language, has been heavily influenced by Arabic as a result of being under Arab rule for centuries. Maltese is another example, spoken in Malta, which is a descendant of Arabic written in the Latin script.<br><br>One of the most interesting European languages is <i>Basque</i>, spoken along the Bay of Biscay and northern <country onclick="getCountry('Spain')">Spain</country>, which is an isolated language with no relatives. It evolved independently, with grammatical structures distinct from the languages spoken around it. Linguists are still not sure how this language evolved, or where it originates. 

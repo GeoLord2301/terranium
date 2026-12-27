@@ -4,17 +4,33 @@
 <title id="title">Africa - Terranium</title>
 <link rel="icon" type="image/x-icon" href="/Favicon.svg">
 <style>
-    ul {
+     html, body {
+        overflow-x:hidden;
+     }
+     ul {
         margin-left:0px;
         margin-top:0px;
         background-color:white;
         overflow:hidden;
         border-radius:100px;
         padding:0;
-        position:sticky;
+        position:fixed;
         z-index:1000;
         top:10px;
         box-shadow:0 2px 20px rgb(18, 143, 87);
+    }
+    #bottom {
+        margin-left:0px;
+        margin-top:85vh;
+        background-color:rgb(14, 18, 29, 0.9);
+        border:2px solid white;
+        overflow:hidden;
+        border-radius:100px;
+        padding:0;
+        position:fixed;
+        z-index:1000;
+        bottom:10px;
+        box-shadow:0 1px 5px white;
     }
     ul li{
         float:left;
@@ -35,6 +51,16 @@
         font-size:20px;
         display:block;
     }
+    #bottom li a b {
+        padding-left:20px;
+        padding-right:20px;
+        padding-top:20px;
+        padding-bottom:20px;
+        color:white;
+        text-align:center;
+        font-size:20px;
+        display:block;
+    }
     ul li a img {
         padding-top:12px;
         padding-left:20px;
@@ -45,34 +71,130 @@
         background-color:rgb(18, 143, 87);
         color:white;
     }
-    th, td {
+    #bottom li a img:hover {
+        background-color:rgb(49, 53, 68, 0.5);
+        color:white;
+    }
+    #bottom li a img {
+        padding-bottom:20px;
+        margin-top:12px;
+    }
+    #top th, #top td {
         border-collapse:separate;
-        padding:30px;
-        border-radius:20px;
+        padding:20px;
+        border-radius:15px;
         background-color:rgb(49, 53, 68);
         color:white;
         text-align:center;
+        width:25%;
+        font-size:13px;
     }
-    th:hover, td:hover {
+    #top th:hover, #top td:hover {
         background-color:white;
         color:rgb(35, 26, 70);
     }
-    table {
+    #top {
         border:3px solid white;
         padding:10px;
         border-radius:30px;
         background-color:rgb(29, 36, 55);
-        margin-left:60px;
         box-shadow:0 2px 20px rgb(18, 143, 87);
+        width:100%;
     }
-    #cities {
+    #langs, #overseas {
+        border:2px solid white;
+        width:100%;
+        border-collapse:separate;
+        border-spacing:0;
+        overflow:hidden;
+        border-radius:10px;
+        background-color:white;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    #langs th, #langs td, #overseas th, #overseas td {
+        padding:5px;
+        border-bottom:2px solid white;
+        border-right:2px solid white;
+        color:white;
+        text-align:center;
+        background-color:rgb(14, 18, 29);
+        font-size:12px;
+    }
+    #langs th {
+        background-color:rgb(230, 20, 58);
+        border:rgb(230, 20, 58);
+        border-bottom:2px solid white;
+    }
+     #overseas th {
+        background-color:rgb(18, 143, 87);
+        border:rgb(18, 143, 87);
+        border-bottom:2px solid white;
+    }
+    #list {
+        border:2px solid white;
+        border-collapse:separate;
+        border-spacing:0;
+        overflow:hidden;
+        border-radius:10px;
+        background-color:white;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    #list th, #list td {
+        padding:10px;
+        border-bottom:1px solid white;
+        border-right:1px solid white;
+        color:white;
+        text-align:center;
+        background-color:rgb(14, 18, 29);
+        font-size:20px;
+    }
+    #list th {
+        background-color:rgb(18, 143, 87);
+        border:rgb(18, 143, 87);
+        border-bottom:1px solid white;
+    }
+    #names:hover {
+        background-color:rgb(18, 143, 87);
+        color:white;
+        font-weight:bold;
+        text-decoration:underline dotted;
+    }
+    i {
+        font-weight:bold;
+    }
+    country {
+        text-decoration: underline dotted;
+        font-weight:bold;
+        cursor:pointer;
+    }
+    a {
+        color:white;
+        text-decoration:underline dotted;
+        font-weight:bold;
+        cursor:pointer;
+    }
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
         border:3px solid white;
         background-color:rgb(14, 18, 29);
+        height:300px;
+        box-shadow:0 5px 10px rgb(18, 143, 87);
+        border-radius:30px;
+        padding:10px;
+        float:left;
+        width: calc(16% - 38px);
+        margin:0 10px;
     }
-    #cities:hover {
-        border:3px solid white;
+    .topcities {
+        width: 100%;
+    }
+    .cities1:hover, .cities2:hover, .cities3:hover, .cities4:hover, .cities5:hover, .cities6:hover {
         background-color:white;
         color:rgb(14, 18, 29);
+    }
+    .cityimgs {
+        border-radius:20px;
+        width:100%;
+        height:40%;
     }
    #link {
         color:white;
@@ -83,69 +205,318 @@
         text-decoration:underline;
         cursor:pointer;
     }
+    .rights {
+        float:left;width:50%;
+    }
+    .lefts {
+        float:left;width:50%;
+    }
+    .section {
+        height:auto;
+        display:flow-root;
+        position:relative;
+    }
+    .image {
+        border-top-left-radius:2000px;border-bottom-left-radius:2000px;height:100%;width:90%;
+        object-fit:cover;
+        object-position:left;
+        position:absolute;
+        right:0;
+    }
+    .imagediv {
+        position:absolute;top:0;bottom:0;right:0;
+    }
+    .headings {
+        text-align:left;
+    }
+    @media only screen and (max-width: 1100px) {
+        .lefts, .rights {
+            width:100%;
+        }
+        .image {
+            border-radius:30px;
+            border:3px solid white;
+            padding:10px;
+            height:100%;
+            object-fit:cover;
+            object-position:center;
+            width:96.5%;
+        }
+        .imagediv, .image {
+            position:relative;
+        }
+        .section {
+            height:auto;
+        }
+        .headings {
+            text-align:center;
+        }
+    }
+    @media only screen and (max-width: 1290px) {  
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
+            width:calc(33% - 53px);
+            height:auto;
+            margin-bottom:40px;
+        }
+    .cityimgs {
+            height:200px;
+        }
+    }
+    @media only screen and (max-width: 1225px) {  
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
+            width:calc(100% - 40px);
+            height:auto;
+            margin-bottom:40px;
+        }
+    .cityimgs {
+            height:auto;
+        }
+    }
+    g {
+        cursor:pointer;
+    }
 </style>
     </head>
-    <body style="background-color:rgb(14, 18, 29);">
-<p id="top"></p>
-<ul>
+    <body style="color:white;margin-left:60px;margin-right:60px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; background-color:rgb(14, 18, 29);">
+    <p id="pagetop"></p>    
+    <div style="display:flex;width:100vw;align-items:center;justify-content:center;margin-left:-60px;">
+    <ul style="width:99vw;">
     <li title="Terranium"><a href="index.html"><img src="/Favicon.svg" height="40px" style="margin-left:7px;"></a></li>
     <li title="Home"><a href="index.html"><b>Home</b></a></li>
     <li title="About"><a href="about.html"><b>About</b></a></li>
     <li title="Maps"><a href="map.html"><b>Maps</b></a></li>
     <li title="News"><a href="news.html"><b>News</b></a></li>
 </ul>
-<img src="Africa.svg" title="Africa" usemap="#africa" height="601px" style="float:right;margin-top:10px;margin-right:48px;">
-<map name="africa">
-    <area shape="poly" style="cursor:pointer;" title="Egypt" coords="362,47,364,128,450,128,428,88,434,67,426,47" onclick="getCountry('Egypt')">
-    <area shape="poly" style="cursor:pointer;" title="Nigeria" onclick="getCountry('Nigeria')" coords="203,258,204,236,211,224,208,215,215,197,230,197,235,203,242,200,254,204,262,199,273,203,283,197,286,201,286,207,290,208,290,215,285,218,282,225,278,232,275,239,266,257,261,251,257,253,248,263,246,272,226,275,223,268,221,264,215,257">
-    <area shape="poly" style="cursor:pointer;" title="South Africa" onclick="getCountry('SouthAfrica')" coords="326,600,314,597,311,586,314,579,303,549,312,551,328,547,328,518,333,528,332,535,340,535,350,522,362,526,368,525,378,513,387,500,397,496,409,497,411,507,414,515,412,526,409,526,404,533,408,538,412,538,414,535,419,535,415,550,409,553,398,571,391,561,394,556,389,549,382,551,376,557,379,563,384,567,389,561,396,572,372,592,358,596,337,597">
+</div>
+<hr style="margin:50px 0;">
+<a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:20px;text-decoration:none;">< Maps</a>
+<input id="searchbar" list="searchcountry" style="margin-left:18px;width:250px;color:rgb(18, 143, 87);border:2px dashed white;border-radius:100px;padding:10px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" type="text" placeholder="search for a country in africa">
+<button id="searchbtn" style="margin-left:-37px;background-color:rgb(18, 143, 87);border-radius:100000000px;border:none;padding:7px;padding-left:9px;padding-right:9px;"><img src="https://uxwing.com/wp-content/themes/uxwing/download/user-interface/search-magnifying-glass-white-icon.png" height="12px" width="12px"></button>
+<script>
+    const randomized = {
+        1: `search for a country in africa`,
+        2: `get started with a quick search`,
+        3: `for those of you who can't read a map`,
+        4: `imagine not being able to read a map`,
+        5: `go pick from the map instead`,
+    };
+    const interval = setInterval (() => {
+        let rand = Math.floor(Math.random() * 5) + 1;
+    document.getElementById('searchbar').setAttribute("placeholder", randomized[rand]);
+    }, 3000);
+</script>
+<datalist id="searchcountry">
+    <option>Algeria</option>
+<option>Angola</option>
+<option>Benin</option>
+<option>Botswana</option>
+<option>Burkina Faso</option>
+<option>Burundi</option>
+<option>Cabo Verde</option>
+<option>Cameroon</option>
+<option>Central African Republic (CAR)</option>
+<option>Chad</option>
+<option>Comoros</option>
+<option>Côte d'Ivoire</option>
+<option>Democratic Republic of the Congo (DRC)</option>
+<option>Djibouti</option>
+<option>Egypt</option>
+<option>Equatorial Guinea</option>
+<option>Eritrea</option>
+<option>Eswatini</option>
+<option>Ethiopia</option>
+<option>Gabon</option>
+<option>Gambia</option>
+<option>Ghana</option>
+<option>Guinea</option>
+<option>Guinea-Bissau</option>
+<option>Ivory Coast</option>
+<option>Kenya</option>
+<option>Lesotho</option>
+<option>Liberia</option>
+<option>Libya</option>
+<option>Madagascar</option>
+<option>Malawi</option>
+<option>Mali</option>
+<option>Mauritania</option>
+<option>Mauritius</option>
+<option>Morocco</option>
+<option>Mozambique</option>
+<option>Namibia</option>
+<option>Niger</option>
+<option>Nigeria</option>
+<option>Republic of the Congo</option>
+<option>Rwanda</option>
+<option>São Tomé and Principé</option>
+<option>Sao Tome and Principe</option>
+<option>Senegal</option>
+<option>Seychelles</option>
+<option>Sierra Leone</option>
+<option>Somalia</option>
+<option>South Africa</option>
+<option>South Sudan</option>
+<option>Sudan</option>
+<option>Tanzania</option>
+<option>Togo</option>
+<option>Tunisia</option>
+<option>Uganda</option>
+<option>Western Sahara</option>
+<option>Zambia</option>
+<option>Zimbabwe</option>
 
-</map><br>
-<a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;margin-left:60px;font-size:20px;text-decoration:none;">< Maps</a>
-<h1 id="continent" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:60px;color:white;margin-left:60px;margin-top:20px"><b>Africa</b></h1>
+</datalist>
+<script>
+const searchcountries = [`Algeria`, `Angola`, `Benin`, `Botswana`, `Burkina Faso`, `Burundi`, `Cabo Verde`, `Cameroon`, `Central African Republic (CAR)`, `Chad`, `Comoros`, `Côte d'Ivoire`, `Democratic Republic of the Congo (DRC)`, `Djibouti`, `Egypt`, `Equatorial Guinea`, `Eritrea`, `Eswatini`, `Ethiopia`, `Gabon`, `Gambia`, `Ghana`, `Guinea`, `Guinea-Bissau`, `Ivory Coast`, `Kenya`, `Lesotho`, `Liberia`, `Libya`, `Madagascar`, `Malawi`, `Mali`, `Mauritania`, `Mauritius`, `Morocco`, `Mozambique`, `Namibia`, `Niger`, `Nigeria`, `Republic of the Congo`, `Rwanda`, `São Tomé and Principé`, `Sao Tome and Principe`, `Senegal`, `Seychelles`, `Sierra Leone`, `Somalia`, `South Africa`, `South Sudan`, `Sudan`, `Tanzania`, `Togo`, `Tunisia`, `Uganda`, `Western Sahara`, `Zambia`, `Zimbabwe`,];
+const input = document.getElementById('searchbar');
+const button = document.getElementById('searchbtn');
 
-<table style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
-    <tr>
-        <th><b>Land Area (km2)</b></th>
-        <th>GDP</th>
-        <th>Population</th>
-        <th id="rank">Countries</th>
-    </tr>
-    <tr>
-        <td id="area">29,740,771</th>
-        <td id="gdp">US $3.67Tr</th>
-        <td id="pop">1,584,985,262</th>
-        <td id="num">54</th>
-    </tr>
-</table><br>
-<p id="info" style="font-size:18px;margin-left:60px;margin-right:800px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;"><abbr title="Africa">
-    <b>Europe</b></abbr> is the 6th largest continent by area, but one of the most significant continents on the planet. 
-    Over the past millenium, European countries have had an image of being colonizers, with the greatest colonial powers 
-    the world has ever seen, like the British, the French, the Spanish, and many others. <br>Europe has played an important
-role in world history, with great empires like the Romans and the Greeks in the past, and with the discovery of the "New World."
-It is also the birthplace of the industrial revolution, and has contributed to countless scientific breakthroughs with personalities
-like Sir Isaac Newton, Albert Einstein, and many others.</p><br><br><br><hr><br>
-<img src="https://www.travelandleisure.com/thmb/H5dJy0Io4SP3-eVtMjIap3__iRk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-bacharach-germany-BEAUTEURO0525-1e9642ff13c34bf4a9a6d9e04d8b0fe7.jpg" style="float:right;width:720px;margin-top:35px;margin-right:-8px;border-top-left-radius:400px;border-bottom-left-radius:400px;">
-<h1 style="margin-left:60px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Geology and Geography</h1>
-<p style="font-size:18px;margin-left:60px;margin-right:800px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
-    Geologically, Europe is not a continent by itself. It sits on the western <abbr title="A landform with waterbodies bordering it on 3 sides"><b>peninsula</b></abbr> of the Eurasian tectonic plate, 
-    most of which is occupied by <a href="asia.html" style="color:white"><abbr title="Asia"><b>Asia</b></abbr></a>. Europe is often considered a separate 
-    continent because of the cultural and historical difference from Asia. The "continent" 
-    is separated from Asia by the Ural mountain range in Russia and Kazakhstan, the Caucasus mountains between Russia and Georgia, 
-    and separated from Africa across the Mediterranean Sea and the Strait of Gibraltar. The highest point in the continent, contrary 
-    to popular belief, is Mount Elbrus (Caucasus Range) on the Russia-Georgia border, at 5,642 m. However, the Caucasus range is divided
-    between Europe and Asia, and what continent Mount Elbrus belongs to is debatable. The tallest peak in Europe proper is often considered to be
-    Mont Blanc (French Alps), standing at 4,807 m. 
-    The most notable physical features on the European peninsula are the mountain ranges of the Alps, the Ural, the Caucasus, 
-    the Pyrenees, and the Carpathians, and the major rivers, some of them the Danube, the Rhine, and the continent's longest: 
-    the Volga river in Russia. The northern peninsula(s) of the continent, also known as the region of Scandinavia, is covered
-    by tundra and permafrost, whereas the southernmost regions along the Mediterranean coast are home to scenic, tropical-style 
-    beaches and islands, the largest being Sicily, and Sardinia (Italy), and the Balearic Islands (Spain).
+    button.addEventListener("click", function(enter) {
     
-    <br><br><br><br><p><br><hr>
+        if (searchcountries.includes(input.value)) {
+            if (input.value == "São Tomé and Principé") {
+                getCountry('SaoTomeAndPrincipe');
+            } else if (input.value == "Sao Tome and Principe") {
+                getCountry('SaoTomeAndPrincipe');
+            } else if (input.value == "Côte d'Ivoire") {
+                getCountry('IvoryCoast');
+            } else if (input.value == "Central African Republic (CAR)") {
+                getCountry('CAR');
+            } else if (input.value == "Democratic Republic of the Congo (DRC)") {
+                getCountry('DRC');
+            } else if (input.value == "Republic of the Congo") {
+                getCountry('CongoBrazzaville');
+            } else {
+            let value = input.value;
+            let refinedvalue = value.replace(" ", "")
+            getCountry(refinedvalue);
+            };
+        } else {
+        alert("Please select a country from the list provided.");
+        };
+    });
+
+    input.addEventListener("keydown", function(enter) {
+    
+    if (event.key === "Enter") {
+        if (searchcountries.includes(input.value)) {
+            if (input.value == "São Tomé and Principé") {
+                getCountry('SaoTomeAndPrincipe');
+            } else if (input.value == "Sao Tome and Principe") {
+                getCountry('SaoTomeAndPrincipe');
+            } else if (input.value == "Côte d'Ivoire") {
+                getCountry('IvoryCoast');
+            } else if (input.value == "Central African Republic (CAR)") {
+                getCountry('CAR');
+            } else if (input.value == "Democratic Republic of the Congo (DRC)") {
+                getCountry('DRC');
+            } else if (input.value == "Republic of the Congo") {
+                getCountry('CongoBrazzaville');
+            } else {
+            let value = input.value;
+            let refinedvalue = value.replace(" ", "")
+            getCountry(refinedvalue);
+            };
+        } else {
+        alert("Please select a country from the list provided.");
+        };
+    }});
+</script>
+<div class="section">
+<div class="lefts">
+    <h1 id="continent" class="headings" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:60px;color:white;margin-top:20px;"><b id="pagetitle">Africa</b></h1>
+    <p id="tohide" class="headings" style="font-size:18px;margin-top:-30px;margin-bottom:30px;">Click on a country from the map, or use the search bar, or pick from the <a href="#cities1" style="color:white;">List of Countries</a></p>
+<table id="top" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+       <tr id="flags">
+        
+    </tr>
+    <tr>
+        <th><b>Land Area (km²)</b></th>
+        <th>GDP</th>
+        <th>Population (2026)</th>
+        <th id="capital">Countries</th>
+    </tr>
+    <tr>
+        <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">29,740,771</td>
+        <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $3.67 trillion</td>
+        <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">1,584,985,262</td>
+        <td style="cursor:pointer" onclick="copycap()" id="cap">idk 48 maybe 52</td>
+    </tr>
+
+</table>
+<script>
+    function copyarea () {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('area').innerHTML;
+        navigator.clipboard.writeText(country + `'s Area: ` + data + " km²");
+        alert("Text copied!");
+    };
+    function copygdp () {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('gdp').innerHTML;
+        navigator.clipboard.writeText(country + `'s GDP: ` + data);
+        alert("Text copied!");
+    };
+     function copypop () {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('pop').innerHTML;
+        navigator.clipboard.writeText(country + `'s Population: ` + data);
+        alert("Text copied!");
+    };
+    function copycap() {
+        if (document.getElementById('pagetitle').innerHTML != "Africa") {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('cap').innerHTML;
+        navigator.clipboard.writeText(data + " is the capital city of " + country);
+        alert("Text copied!");
+        };
+    };
+</script>
+
+<br>
+<p id="info" style="font-size:18px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+    [Enter text here]
+</p>
+</div>
+
+
+
+
+<div class="rights imagediv" style="top:0;bottom:0;right:0">
+<svg id="svg" width="100%" height="100%" style="border-radius:30px;" viewBox="0 0 434 433" class="asiamap">
+    <image id="countrymap" href="Africa.svg" height="100%" style="float:left;" />
+    <title id="countrytitle">Africa</title>
+    <g onclick="getCountry('India')">
+        <title>South Africa</title>
+        <polygon fill="transparent" points="156,291,162,281,163,270,162,258,167,254,176,240,179,234,185,233,184,227,182,225,182,222,181,221,180,220,181,218,183,218,180,216,180,212,184,214,185,217,189,218,193,219,192,222,190,223,191,227,192,224,193,224,194,231,196,231,196,228,196,223,198,224,199,219,198,218,199,214,199,212,202,209,204,210,203,207,204,205,202,204,201,203,200,200,198,202,196,200,195,202,193,203,191,207,188,207,189,208,190,208,191,211,187,211,186,211,184,212,182,211,181,209,181,207,180,206,179,206,178,209,179,211,179,213,177,213,175,212,170,211,169,209,167,209,163,208,155,203,155,198,157,196,154,194,151,192,150,192,150,191,148,187,149,186,150,188,151,186,150,184,148,183,148,180,146,178,144,175,142,174,142,177,139,178,135,177,134,179,135,180,135,182,135,184,137,186,138,187,140,188,138,190,138,193,137,196,136,198,135,201,134,203,133,207,130,207,129,206,128,208,127,210,127,211,129,212,129,215,131,216,132,220,132,222,126,222,125,225,127,228,129,228,132,227,131,229,127,230,129,234,133,237,136,235,137,230,138,231,138,233,138,235,139,237,138,240,140,248,142,258,146,267,149,274,153,285"/>
+    </g>
+</svg>
+
+</div>
+</div>
+
+
+<hr style="margin:40px 0 20px 0;">
+
+<div id="geoinfo" class="section">
+<div class="lefts">
+
+<h1 class="headings" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Geology and Geography</h1>
+<p id="geo" style="font-size:18px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+    [Enter text here]
+</p>
+    
+    </div>
+
+
+    <div class="rights imagediv">
+    <img id="geoimg" style="max-height:100vh" class="image" src="https://preview.redd.it/whats-the-best-asian-country-youve-visited-v0-fyw7u751d9cg1.jpeg?auto=webp&s=51b3d1a6c8a1c27030871d0f9d3966bf31fefa10">
+</div>
+</div>
 <script>
 
 function getCountry(countryname) {
+    const nolangs = [];
+    const nothing = [];
     let area = {
         Nigeria: "910,768",
 Ethiopia: "1,096,570",
@@ -207,15 +578,13 @@ Seychelles: "455",
 SaintHelenaAscensionAndTristanDaCunha: "394"
     };
     let gdp = {
-        France: "3.60Tr",
-        UK: "4.26Tr",
-        Spain: "2.09Tr"
+       
     };
     let info = {
-        France: "France is a diverse and historic country located in Western Europe, renowned globally for its rich culture, iconic landmarks, and world-class cuisine. From the bustling, romantic streets of its capital, Paris, to the sun-drenched lavender fields of Provence and the dramatic peaks of the French Alps, the nation offers a vast array of landscapes and experiences. As the world’s most visited country, it seamlessly blends deep-rooted historical significance—visible in its grand châteaux and museums like the Louvre—with a modern, leading role in international fashion, art, and philosophy."
-    }
+
+        };
     let pop = {
-        Nigeria: "242,431,832",
+      Nigeria: "242,431,832",
 Ethiopia: "138,902,185",
 Egypt: "120,101,175",
 DRC: "116,452,162",
@@ -274,16 +643,277 @@ SaoTomeAndPrincipe: "244,994",
 Seychelles: "134,959",
 SaintHelenaAscensionAndTristanDaCunha: "5,148"
     };
+    let names = {
+        Nigeria: `Nigeria`,
+Ethiopia: `Ethiopia`,
+Egypt: `Egypt`,
+DRC: `Democratic Republic of the Congo`,
+Tanzania: `Tanzania`,
+SouthAfrica: `South Africa`,
+Kenya: `Kenya`,
+Sudan: `Sudan`,
+Uganda: `Uganda`,
+Algeria: `Algeria`,
+Angola: `Angola`,
+Morocco: `Morocco`,
+Mozambique: `Mozambique`,
+Ghana: `Ghana`,
+Madagascar: `Madagascar`,
+IvoryCoast: `Côte d'Ivoire`,
+Cameroon: `Cameroon`,
+Niger: `Niger`,
+Mali: `Mali`,
+BurkinaFaso: `Burkina Faso`,
+Malawi: `Malawi`,
+Zambia: `Zambia`,
+Chad: `Chad`,
+Somalia: `Somalia`,
+Senegal: `Senegal`,
+Zimbabwe: `Zimbabwe`,
+Guinea: `Guinea`,
+Benin: `Benin`,
+Rwanda: `Rwanda`,
+Burundi: `Burundi`,
+SouthSudan: `South Sudan`,
+Tunisia: `Tunisia`,
+Togo: `Togo`,
+SierraLeone: `Sierra Leone`,
+Libya: `Libya`,
+CongoBrazzaville: `Republic of the Congo`,
+Liberia: `Liberia`,
+CAR: `Central African Republic`,
+Mauritania: `Mauritania`,
+Eritrea: `Eritrea`,
+Namibia: `Namibia`,
+Gambia: `Gambia`,
+Gabon: `Gabon`,
+Botswana: `Botswana`,
+Lesotho: `Lesotho`,
+GuineaBissau: `Guinea-Bissau`,
+EquatorialGuinea: `Equatorial Guinea`,
+Eswatini: `Eswatini`,
+Mauritius: `Mauritius`,
+Djibouti: `Djibouti`,
+Comoros: `Comoros`,
+Reunion: `Reunion`,
+WesternSahara: `Western Sahara`,
+CaboVerde: `Cabo Verde`,
+Mayotte: `Mayotte`,
+SaoTomeAndPrincipe: `São Tomé and Principé`,
+Seychelles: `Seychelles`,
+SaintHelenaAscensionAndTristanDaCunha: `Saint Helena, Ascension, and Tristan da Cunha`,
+    };
+    let caps = {
+        Nigeria: "Abuja",
+Ethiopia: "Addis Ababa",
+Egypt: "Cairo",
+DRC: "Kinshasa",
+Tanzania: "Dodoma",
+SouthAfrica: "Pretoria, Bloemfontein, Cape Town",
+Kenya: "Nairobi",
+Sudan: "Khartoum",
+Uganda: "Kampala",
+Algeria: "Algiers",
+Angola: "Luanda",
+Morocco: "Rabat",
+Mozambique: "Maputo",
+Ghana: "Accra",
+Madagascar: "Antananarivo",
+IvoryCoast: "Yamoussoukro",
+Cameroon: "Yaoundé",
+Niger: "Niamey",
+Mali: "Bamako",
+BurkinaFaso: "Ouagadougou",
+Malawi: "Lilongwe",
+Zambia: "Lusaka",
+Chad: "N'Djamena",
+Somalia: "Mogadishu",
+Senegal: "Dakar",
+Zimbabwe: "Harare",
+Guinea: "Conakry",
+Benin: "Porto-Novo",
+Rwanda: "Kigali",
+Burundi: "Gitega",
+SouthSudan: "Juba",
+Tunisia: "Tunis",
+Togo: "Lomé",
+SierraLeone: "Freetown",
+Libya: "Tripoli",
+CongoBrazzaville: "Brazzaville",
+Liberia: "Monrovia",
+CAR: "Bangui",
+Mauritania: "Nouakchott",
+Eritrea: "Asmara",
+Namibia: "Windhoek",
+Gambia: "Banjul",
+Gabon: "Libreville",
+Botswana: "Gaborone",
+Lesotho: "Maseru",
+GuineaBissau: "Bissau",
+EquatorialGuinea: "Ciudad de La Paz",
+Eswatini: "Mbabane, Lobamba",
+Mauritius: "Port Louis",
+Djibouti: "Djibouti",
+Comoros: "Moroni",
+Reunion: "Saint-Denis",
+WesternSahara: "Laayoune",
+CaboVerde: "Praia",
+Mayotte: "Mamoudzou",
+SaoTomeAndPrincipe: "São Tomé",
+Seychelles: "Victoria",
+SaintHelenaAscensionAndTristanDaCunha: "Jamestown",
+    };
+    let flag = {
+        Nigeria: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Flag_of_Nigeria.svg/1280px-Flag_of_Nigeria.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Ethiopia: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVXmSsQ_24YG5d6wK2WXss4GdjZw9GwZtcFpLvNW28sQ&s=10",
+Egypt: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmn8VKdh9Nwut7QiWqeIhz-p9_zCT6psixSMY0dlTM6g&s=10",
+DRC: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Flag_of_the_Democratic_Republic_of_the_Congo.svg/1280px-Flag_of_the_Democratic_Republic_of_the_Congo.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Tanzania: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpaFPadSrw_xh-YfRx3Tf5MFeUvtbM5ED4Na8dwYngqw&s=10",
+SouthAfrica: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Flag_of_South_Africa.svg/1280px-Flag_of_South_Africa.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Kenya: "https://upload.wikimedia.org/wikipedia/commons/4/49/Flag_of_Kenya.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+Sudan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Flag_of_Sudan.svg/1280px-Flag_of_Sudan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Uganda: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_Uganda.svg/1280px-Flag_of_Uganda.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Algeria: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWAOe4HlNyY4bhsIrI-JgoATJYpM2N2pD8rrx-BAT0BA&s=10",
+Angola: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Flag_of_Angola.svg/1280px-Flag_of_Angola.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Morocco: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRthZGCxDXEAnCRpxgIbIK6ZCvmHF_3rIIaFANsNR6lpA&s=10",
+Mozambique: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Flag_of_Mozambique.svg/1280px-Flag_of_Mozambique.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Ghana: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Ghana.svg/1280px-Flag_of_Ghana.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Madagascar: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_Madagascar.svg/1280px-Flag_of_Madagascar.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+IvoryCoast: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKiIZxDz-OpFhie8nDEZZb-i-nA5FUNrxP0ZYo-a60Rw&s=10",
+Cameroon: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Flag_of_Cameroon.svg/1280px-Flag_of_Cameroon.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Niger: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Flag_of_Niger.svg/1280px-Flag_of_Niger.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Mali: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Flag_of_Mali.svg/1280px-Flag_of_Mali.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+BurkinaFaso: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_Burkina_Faso.svg/1280px-Flag_of_Burkina_Faso.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Malawi: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Flag_of_Malawi.svg/1280px-Flag_of_Malawi.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Zambia: "https://upload.wikimedia.org/wikipedia/commons/0/06/Flag_of_Zambia.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+Chad: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG4QN0kGvmkjYf2heD3ozbEqAy_jEWMkPoorutuiOmRQ&s=10",
+Somalia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Flag_of_Somalia.svg/1280px-Flag_of_Somalia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Senegal: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Flag_of_Senegal.svg/1280px-Flag_of_Senegal.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Zimbabwe: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Flag_of_Zimbabwe.svg/1280px-Flag_of_Zimbabwe.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Guinea: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Flag_of_Guinea.svg/1280px-Flag_of_Guinea.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Benin: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_Benin.svg/1280px-Flag_of_Benin.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Rwanda: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Flag_of_Rwanda.svg/1280px-Flag_of_Rwanda.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Burundi: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Flag_of_Burundi.svg/1280px-Flag_of_Burundi.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+SouthSudan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_South_Sudan.svg/1280px-Flag_of_South_Sudan.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Tunisia: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLJ71rIGh21sszSjaHTu1-gJ1kxm_7Rw-HIyoHss4KHg&s=10",
+Togo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Flag_of_Togo.svg/1280px-Flag_of_Togo.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+SierraLeone: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Flag_of_Sierra_Leone.svg/1280px-Flag_of_Sierra_Leone.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Libya: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXTDJfHaCgE7SVWgwnP5APETnDa-_HhW_BA02PuZcVbw&s=10",
+CongoBrazzaville: "https://upload.wikimedia.org/wikipedia/commons/9/92/Flag_of_the_Republic_of_the_Congo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+Liberia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Flag_of_Liberia.svg/1280px-Flag_of_Liberia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+CAR: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Flag_of_the_Central_African_Republic.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+Mauritania: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Flag_of_Mauritania.svg/1280px-Flag_of_Mauritania.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Eritrea: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyqVEtMzZa8Pcr7qiru1tNSpUTuuw3RpMeV32wEjE8-Q&s=10",
+Namibia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Namibia.svg/1280px-Flag_of_Namibia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Gambia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_The_Gambia.svg/1280px-Flag_of_The_Gambia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Gabon: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Flag_of_Gabon.svg/1280px-Flag_of_Gabon.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Botswana: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_Botswana.svg/1280px-Flag_of_Botswana.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Lesotho: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Flag_of_Lesotho.svg/1280px-Flag_of_Lesotho.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+GuineaBissau: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSptz_ch1jQmvPh-buD-FfAiJDAKk9I4Z8h9iz6ysafHQ&s=10",
+EquatorialGuinea: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_Equatorial_Guinea.svg/1280px-Flag_of_Equatorial_Guinea.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Eswatini: "https://upload.wikimedia.org/wikipedia/commons/f/fb/Flag_of_Eswatini.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+Mauritius: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Mauritius.svg/1280px-Flag_of_Mauritius.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Djibouti: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Flag_of_Djibouti.svg/1280px-Flag_of_Djibouti.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Comoros: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Flag_of_the_Comoros.svg/1280px-Flag_of_the_Comoros.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Reunion: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Proposed_flag_of_R%C3%A9union_%28VAR%29.svg/250px-Proposed_flag_of_R%C3%A9union_%28VAR%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+WesternSahara: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Flag_of_the_Sahrawi_Arab_Democratic_Republic.svg/1280px-Flag_of_the_Sahrawi_Arab_Democratic_Republic.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+CaboVerde: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAAbJkUxyRE_wixn6vXVLP6zD6sAFTF7tOq92acko_Vw&s=10",
+Mayotte: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9EWW0GuA7DPVn4j_lKfkYrPdDbpPerEsjXoWTysyBtw&s=10",
+SaoTomeAndPrincipe: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe.svg/330px-Flag_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Seychelles: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Seychelles.svg/1280px-Flag_of_Seychelles.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+SaintHelenaAscensionAndTristanDaCunha: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Saint_Helena.svg/1280px-Flag_of_Saint_Helena.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+        };
+    let geo = {
+        
+    };
+    let geoimg = {
+        
+    };
+    let topcities = {
 
-document.getElementById('continent').innerHTML = countryname;
+        };
+    let etymology = {
+        
+    };
+    let tohide;
+    if (countryname == 'Russia') {
+        tohide = "*Transcontinental country; Asian east of the Ural Range (Siberia)"
+    } else if (countryname == 'Turkey') {
+        tohide = "*Transcontinental country; Asian east/south of the Bosphorus and Dardanelles Straits and the Sea of Marmara (Anatolia)"
+    } else {
+        tohide = "";
+    }
+document.getElementById('pagetitle').innerHTML = names[countryname];
 document.getElementById('area').innerHTML = area[countryname];
-document.getElementById('gdp').innerHTML = "US $" + gdp[countryname];
+if (countryname == "VaticanCity") {
+document.getElementById('gdp').innerHTML = gdp[countryname];
+} else {
+document.getElementById('gdp').innerHTML = "US " + gdp[countryname];
+};
 document.getElementById('pop').innerHTML = pop[countryname];
-document.getElementById('rank').innerHTML = "Rank (World)";
+document.getElementById('capital').innerHTML = "Capital City";
+document.getElementById('cap').innerHTML = caps[countryname];
 document.getElementById('back').innerHTML = "< Maps < Africa";
 document.getElementById('back').href = "";
+document.getElementById('backbutton').href = "";
 document.getElementById('info').innerHTML = info[countryname];
-document.getElementById('title').innerHTML = countryname + " - Terranium";
+document.getElementById('title').innerHTML = names[countryname] + " - Terranium";
+document.getElementById('countrieslist').innerHTML = "";
+document.getElementById('tohide').innerHTML= tohide;
+document.getElementById('svg').setAttribute("viewBox", "0 0 590 420");
+document.getElementById('svg').style = "margin-left:80px;";
+document.getElementById('svg').innerHTML = `<image id="countrymap" href="countrymaps/`+countryname+`.svg" height="100%" width="75%" style="float:left;" />
+    <title id="countrytitle">`+names[countryname]+`</title>`;
+document.getElementById('flags').innerHTML = `<td colspan="4"><img width="50%" style="border-radius:15px;" src="` + flag[countryname] + `" title="Flag of `+ names[countryname] +`"></td>`;
+document.getElementById('geo').innerHTML = geo[countryname];
+document.getElementById('geoimg').setAttribute("src", geoimg[countryname]);
+document.getElementById('city1').innerHTML = topcities[countryname + "1"];
+document.getElementById('city1').style = "margin-top:5px";
+document.getElementById('city2').innerHTML = topcities[countryname + "2"];
+document.getElementById('city2').style = "margin-top:5px";
+document.getElementById('city3').innerHTML = topcities[countryname + "3"];
+document.getElementById('city3').style = "margin-top:5px";
+document.getElementById('city4').innerHTML = topcities[countryname + "4"];
+document.getElementById('city4').style = "margin-top:5px";
+document.getElementById('city5').innerHTML = topcities[countryname + "5"];
+document.getElementById('city5').style = "margin-top:5px";
+document.getElementById('city6').innerHTML = topcities[countryname + "6"];
+document.getElementById('city6').style = "margin-top:5px";
+document.getElementById('desc1').innerHTML = "";
+document.getElementById('desc2').innerHTML = "";
+document.getElementById('desc3').innerHTML = "";
+document.getElementById('desc4').innerHTML = "";
+document.getElementById('desc5').innerHTML = "";
+document.getElementById('desc6').innerHTML = "";
+document.getElementById('cityimg1').setAttribute("src", topcities[countryname + "img1"]);
+document.getElementById('cityimg2').setAttribute("src", topcities[countryname + "img2"]);
+document.getElementById('cityimg3').setAttribute("src", topcities[countryname + "img3"]);
+document.getElementById('cityimg4').setAttribute("src", topcities[countryname + "img4"]);
+document.getElementById('cityimg5').setAttribute("src", topcities[countryname + "img5"]);
+document.getElementById('cityimg6').setAttribute("src", topcities[countryname + "img6"]);
+document.getElementById('cities1').style = "height:auto;";
+document.getElementById('cities2').style = "height:auto;";
+document.getElementById('cities3').style = "height:auto;";
+document.getElementById('cities4').style = "height:auto;";
+document.getElementById('cities5').style = "height:auto;";
+document.getElementById('cities6').style = "height:auto;";
+document.getElementById('etym').innerHTML = etymology[countryname];
+document.getElementById('etymimg').setAttribute("src", etymology[countryname + "img"]);
+document.getElementById('languages').innerHTML = languages[countryname];
+document.getElementById('langs').innerHTML = languages[countryname + "table"];
+document.getElementById('langimg').setAttribute("src", languages[countryname + "img"]);
+if (nothing.includes(countryname)) {
+document.getElementById('langetym').innerHTML = '';
+document.getElementById('languagesinfo').innerHTML = '';
+document.getElementById('cities').innerHTML = '';
+document.getElementById('geoinfo').innerHTML = 'Nothing here yet... explore more countries in <a href="asia.html">Asia</a>';
+};
+if (nolangs.includes(countryname)) {
+document.getElementById('cities').innerHTML = 'More on Languages, Etymology, and Cultures to come soon... explore more countries in <a href="asia.html">Asia</a>';
+document.getElementById('langetym').innerHTML = '';
+document.getElementById('languagesinfo').innerHTML = '';
+};
+
 }
 
 function back() {
@@ -292,73 +922,172 @@ function back() {
     } else {
         document.getElementById('back').getAttribute('href') = "map.html";
     }
-}
-    let name =  document.getElementById('continent').innerHTML;
-    name = "Name: " + name;
-    document.getElementById('text').innerHTML = name;
+};
 </script>
 
-<h1 style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;margin-left:60px;"><b>Top Cities</b></h1>
-<div style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
-    <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87); float:left;border-radius:30px;padding:10px;margin-left:60px;">
-        <img src="https://res.cloudinary.com/ddjuftfy2/image/upload/f_webp,c_fill,q_auto/memphis/large/359134499_Cairo.jpg" width="230px" height="185px" style="border-radius:20px;">
-        <h3>Cairo</h3>
-        <p>The capital and largest city of Egypt, and the largest urban agglomeration in the Arab world, famous for the nearby Pyramids of Giza.</p>
+<hr style="margin:40px 0 20px 0;">
+
+<div id="cities" class="section">
+<h1 class="headings" style="color:white;"><b>Top Cities</b></h1>
+<div class="topcities" style="color:white;">
+    <div id="cities1" class="cities1">
+        <img id="cityimg1" class="cityimgs" src="https://res.cloudinary.com/ddjuftfy2/image/upload/f_webp,c_fill,q_auto/memphis/large/359134499_Cairo.jpg">
+        <h3 id="city1">Cairo<p style="margin-bottom:-20px;font-size:12px;margin-top:-5px;">القاهرة</p></h3>
+        <p id="desc1">The largest urban agglomeration in the Arab world, famous for the nearby Pyramids of Giza</p>
     </div>
-    <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  margin-left:32px;float:left;border-radius:30px;padding:10px;">
-        <img src="https://t4.ftcdn.net/jpg/06/77/24/25/360_F_677242578_cUTwyYpwuQjhZUmmb0oiVZFuZNTsx4sd.jpg" width="230px" height="185px" style="border-radius:20px;">
-        <h3>Lagos</h3>
-        <p>One of the most rapidly expanding cities in the world by population, the largest city in Nigeria translates to "lakes" in Portuguese.</p>
+    <div id="cities2" class="cities2">
+        <img id="cityimg2" class="cityimgs" src="https://t4.ftcdn.net/jpg/06/77/24/25/360_F_677242578_cUTwyYpwuQjhZUmmb0oiVZFuZNTsx4sd.jpg">
+        <h3 id="city2">Lagos<p style="margin-bottom:-17px;font-size:12px;margin-top:2px;">Èkó</p></h3>
+        <p id="desc2">One of the most rapidly expanding cities in the world by population and Nigeria's financial capital</p>
     </div>
-     <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  margin-left:32px;float:left;border-radius:30px;padding:10px;">
-        <img src="https://cdn.britannica.com/31/195831-050-ABDCE370/Luanda-Angola.jpg" width="230px" height="185px" style="border-radius:20px;">
-        <h3>Luanda</h3>
-        <p></p>
+     <div id="cities3" class="cities3">
+        <img  id="cityimg3" class="cityimgs" src="https://cdn.britannica.com/31/195831-050-ABDCE370/Luanda-Angola.jpg">
+        <h3 id="city3">Luanda</h3>
+        <p id="desc3"></p>
     </div>
-     <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  margin-left:32px;float:left;border-radius:30px;padding:10px;">
-        <img src="https://static.wixstatic.com/media/67cd72_e64139bd68d14187a97e859cb0e7963f~mv2.webp/v1/fill/w_1080,h_720,al_c/67cd72_e64139bd68d14187a97e859cb0e7963f~mv2.webp" width="230px" height="185px" style="border-radius:20px;">
-        <h3>Kinshasa</h3>
-        <p>The capital and largest city<br>of <abbr title="France"><b><france onclick="getCountry('France')" style="cursor:pointer;">France</france></b></abbr>, and one of the most<br>visited cities in the world.</p>
+     <div id="cities4" class="cities4">
+        <img  id="cityimg4" class="cityimgs" src="https://static.wixstatic.com/media/67cd72_e64139bd68d14187a97e859cb0e7963f~mv2.webp/v1/fill/w_1080,h_720,al_c/67cd72_e64139bd68d14187a97e859cb0e7963f~mv2.webp">
+        <h3 id="city4">Kinshasa</h3>
+        <p id="desc4"></p>
     </div>
-     <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  float:right;border-radius:30px;padding:10px;margin-right:60px;">
-        <img src="https://www.asiliaafrica.com/wp-content/smush-webp/2024/04/Destinations-Dar-es-Salaam-Landscape.jpg.webp" width="230px" height="185px" style="border-radius:20px;">
-        <h3>Dar es Salaam</h3>
-        <p>The capital city of <abbr title="Spain"><b><spain onclick="getCountry('Spain')" style="cursor:pointer;">Spain</spain></b></abbr><br>known for its diversity in<br>arts and culture</p>
+     <div id="cities5" class="cities5">
+        <img id="cityimg5"  class="cityimgs" src="https://www.asiliaafrica.com/wp-content/smush-webp/2024/04/Destinations-Dar-es-Salaam-Landscape.jpg.webp">
+        <h3 id="city5">Dar es Salaam</h3>
+        <p id="desc5"></p>
+    </div>
+     <div id="cities6" class="cities6">
+        <img id="cityimg6"  class="cityimgs" src="https://www.wowegypttours.com/storage/5181/conversions/alexandria-egypt-pride-of-mediterranean-wowegypttours-webp.webp">
+        <h3 id="city6">Alexandria<p style="margin-bottom:-20px;font-size:12px;margin-top:-5px;">الإسكندرية</p></h3>
+        <p id="desc6"></p>
     </div>
 </div>
-<hr style="margin-top:447px;">
-<h1 style="margin-left:60px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">History</h1>
-<p style="font-size:18px;margin-left:60px;margin-right:900px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+</div>
 
-</p>
 
-<div style="color:white;font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">    
-    <div style="margin-top:80px;float:left; padding:70px;width:242px;height:200px;margin-left:-10px;padding-top:10px;background-color:rgb(0, 0, 0);">
-    <h3><b>Contact Us:</b></h3>
-    <p><b>Email:</b><br><a id="link" href="mailto:vihaan.g.kamat@gmail.com" target="_blank">vihaan.g.kamat@gmail.com</a> </p>
-    <p><b>Address:</b><br><addr id="link">123 Main Street,<br>Toronto, ON<br>Canada</addr></p>
-    <p><b>Phone:</b><br><phonethingy id="link">(647) 123 4567</phonethingy></p>
+
+<div class="section" id="countrieslist">
+    <hr id="listbm" style="margin:40px 0 20px 0;">
+<details style="margin-bottom:-20px;">
+<summary class="headings" style="font-size:32px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;cursor:pointer;"><b>List of Countries</b></summary>
+<br><table id="list" width="100%">
+    <tr>
+        <th width="1%"><b>#</b></th>
+        <th>Name</th>
+        <th>Population (2026)</th>
+        <th>Land Area</th>
+        <th>Population Density</th>
+        <th>GDP (USD)</th>
+        <th>GDP Per Capita (USD)</th>
+    </tr>
+</table>
+<p style="text-align:center;">*Russia: European west of the Ural Range | Turkey: European west of the Bosphorus, Dardanelles Straits, Sea of Marmara | Cyprus: Politically and Cultarally tied with Europe, Member of the EU</p>
+</details>
+</div>
+<script>
+    let area = {
+      
+    };
+    let pop = {
+       
+    };
+    let names = {
+      
+    };
+    let dens = {
+       
+    };
+    let countrynames = {
+       
+    };
+    let gdppc = {
+        
+    };
+    let gdp = {
+        
+    };
+    let tr = "";
+    let i = 1;
+    while (i < 51) {
+        tr += `<tr id="` + i + `">
+     </tr>`;
+     i++;
+    };
+    document.getElementById('list').innerHTML += tr;
+    let n = 1;
+    while (n < 51) {
+        document.getElementById(n).innerHTML = `<td>` + n + `</td>
+        <td id="names" onclick="getCountry('` + countrynames[n] + `')" style="text-align:left;cursor:pointer;" width="19%"><a href="#back" style="text-decoration:none;">` + names[n] + `</a></td>
+        <td width="16%">` + pop[n] + `</td>
+        <td width="16%">` + area[n] + ` km²</td>
+        <td width="16%">` + dens[n] + ` people/km²</td>
+        <td width="16">` + gdp[n] + `</td>
+        <td width="16%">` + gdppc[n] + `</td>`;
+        n++;
+    };
+</script>
+
+<hr id="listbm" style="margin:40px 0 20px 0;">
+<div id="langetym" class="section">
+<div class="lefts">
+
+<h1 class="headings" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Language and Origins</h1>
+    <h2><mark style="color:white;padding:10px;border-radius:10px;background-color:rgb(18, 143, 87)">Etymology</mark></h2>
+    <p id="etym" style="font-size:18px;"></p>
+</div>
+    <div class="rights imagediv">
+    <img style="border-bottom-left-radius:0px;max-height:100vh;" id="etymimg" class="image" src="https://images.ctfassets.net/q60gmaba8x5v/13bykKJqb3ykw5kLw6fCYI/451fd89ba47dcca675bd90d541bef844/__1987_wurde_die_Akropolis_Athens_Teil_des_UNESCO-Welterbes._22.jpg">
+</div>
+</div>
+<div id="languagesinfo" class="section">
+<hr style="margin-top:-1px;margin-bottom:-0px;">
+<div class="lefts">
+    <h2><mark style="color:white;padding:10px;border-radius:10px;background-color:rgb(230, 20, 58)">Languages</mark></h2>
+    <p id="languages" style="font-size:18px;"></p>
+   <table id="langs">
+        <tr>
+            <th>English</th>
+            <th>French</th>
+            <th>German</th>
+            <th>Irish</th>
+            <th>Russian</th>
+            <th>Finnish</th>
+            <th>Basque</th>
+        </tr>
+        <tr>
+           <td>Hello</td>
+           <td>Bonjour</td>
+           <td>Hallo</td>
+           <td>Dia Duit</td>
+           <td><p style="margin-top:10px;">Привет</p><p style="font-size:10px;margin-top:-13px;">Privet</p></td>
+           <td>Hei</td>
+           <td>Kaixo</td>
+        </tr>
+        <tr>
+            <td>One, Two, Three</td>
+            <td>Un, Deux, Trois</td>
+            <td>Eins, Zwei, Drei</td>
+            <td>A Haon, A Dó, A Trí</td>
+            <td><p style="margin-top:10px;">Один два три</p><p style="font-size:10px;margin-top:-13px;">Odin, Dva, Tri</p></td>
+            <td>Yksi, Kaksi, Kolme</td>
+            <td>Bat, Bi, Hiru</td>
+        </tr>
+    </table>
+    <br>
+    <mark style="border-radius:20px;color:white;font-size:12px;background-color:rgb(49, 53, 68);padding:10px;">Translated using <a target="_blank" href="https://translate.google.ca/?sl=en&tl=fr&op=translate" style="color:rgb(36, 144, 245);text-decoration:underline dotted;font-weight:bold;">Google Translate</a>, and <a target="_blank" href="https://gemini.google.com/" style="color:rgb(36, 144, 245);text-decoration:underline dotted;font-weight:bold;">Google Gemini</a> for languages not supported by Google Translate</mark>
+    <p></p>
     </div>
-    <div style="margin-top:80px;float:left; padding:70px;width:242px;height:200px;padding-top:10px;background-color:rgb(0,0,0);">
-    <h3><b>Credits</b></h3>
-    <p>Maps: <a id="link" href="https://www.mapchart.net/" target="_blank">MapChart</a></p>
-    <p>Data and Stats: <a id="link" href="https://en.wikipedia.org/wiki/Main_Page" target="_blank">Wikipedia</a></p>
-    <p>Coding Platform: <a id="link" href="https://github.com/" target="_blank">GitHub</a> </p>
-    <p>and <a id="link" href="https://www.w3schools.com/" target="_blank">W3Schools</a> </p>
-    </div>
-    <div style="margin-top:80px;float:left; padding:70px;width:250px;height:200px;padding-top:10px;background-color:rgb(0,0,0);">
-        <h3><b>Social Media</b></h3>
-        <p>Facebook: <b id="link">@geoencyclopedia</b></p>
-        <p>Twitter/X: <b id="link">@geographyfacts</b></p>
-        <p>Instagram: <b id="link">@geoencyclopedia</b></p>
-    </div>
-    <div style="margin-top:80px;float:right; padding:70px;width:244px;margin-right:-8px;height:200px;padding-top:10px;background-color:rgb(0,0,0);">
-        <b>
-            <p id="link">Privacy Policy</p>
-            <p id="link">Terms and Conditions</p>
-            <p id="link">Terms of Use</p>
-            <p id="link">About Us</p>
-            <p id="link">Legal Info</p>
-        </b>
-    </div>
+
+
+    <div class="rights imagediv">
+    <img style="border-top-left-radius:0px;max-height:100vh;" id="langimg" class="image" src="https://dialogueuk.com/wp-content/uploads/2022/11/AdobeStock_330625360-768x512-1.jpeg">
+</div>
+</div>
+<div style="display:flex;width:100vw;align-items:center;justify-content:center;margin-left:-60px;">
+<ul id="bottom" style="margin-top:88vh;width:auto;padding-inline:25px;display:flex;justify-content:center;height:40px;align-items:center;">
+    <li title="Back"><a id="backbutton" onclick="back()" href="map.html"><img src="back.svg" height="25px"></a></li>
+    <li title="Top"><a href="#pagetop"><img src="top.svg" height="25px"></a></li>
+    <li title="Geo"><a href="#geoinfo"><img src="geo.svg" height="25px"></a></li>
+    <li title="Cities"><a href="#cities"><img src="cities.svg" height="25px"></a></li>
+    <li title="Language"><a href="#langetym"><img src="language.svg" height="25px"></a></li>
+</ul>
 </div>
