@@ -4,17 +4,33 @@
 <title id="title">North America - Terranium</title>
 <link rel="icon" type="image/x-icon" href="/Favicon.svg">
 <style>
-    ul {
+     html, body {
+        overflow-x:hidden;
+     }
+     ul {
         margin-left:0px;
         margin-top:0px;
         background-color:white;
         overflow:hidden;
         border-radius:100px;
         padding:0;
-        position:sticky;
+        position:fixed;
         z-index:1000;
         top:10px;
         box-shadow:0 2px 20px rgb(18, 143, 87);
+    }
+    #bottom {
+        margin-left:0px;
+        margin-top:85vh;
+        background-color:rgb(14, 18, 29, 0.9);
+        border:2px solid white;
+        overflow:hidden;
+        border-radius:100px;
+        padding:0;
+        position:fixed;
+        z-index:1000;
+        bottom:10px;
+        box-shadow:0 1px 5px white;
     }
     ul li{
         float:left;
@@ -35,6 +51,16 @@
         font-size:20px;
         display:block;
     }
+    #bottom li a b {
+        padding-left:20px;
+        padding-right:20px;
+        padding-top:20px;
+        padding-bottom:20px;
+        color:white;
+        text-align:center;
+        font-size:20px;
+        display:block;
+    }
     ul li a img {
         padding-top:12px;
         padding-left:20px;
@@ -45,34 +71,130 @@
         background-color:rgb(18, 143, 87);
         color:white;
     }
-    th, td {
+    #bottom li a img:hover {
+        background-color:rgb(49, 53, 68, 0.5);
+        color:white;
+    }
+    #bottom li a img {
+        padding-bottom:20px;
+        margin-top:12px;
+    }
+    #top th, #top td {
         border-collapse:separate;
-        padding:30px;
-        border-radius:20px;
+        padding:20px;
+        border-radius:15px;
         background-color:rgb(49, 53, 68);
         color:white;
         text-align:center;
+        width:25%;
+        font-size:13px;
     }
-    th:hover, td:hover {
+    #top th:hover, #top td:hover {
         background-color:white;
         color:rgb(35, 26, 70);
     }
-    table {
+    #top {
         border:3px solid white;
         padding:10px;
         border-radius:30px;
         background-color:rgb(29, 36, 55);
-        margin-left:60px;
         box-shadow:0 2px 20px rgb(18, 143, 87);
+        width:100%;
     }
-    #cities {
+    #langs, #overseas {
+        border:2px solid white;
+        width:100%;
+        border-collapse:separate;
+        border-spacing:0;
+        overflow:hidden;
+        border-radius:10px;
+        background-color:white;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    #langs th, #langs td, #overseas th, #overseas td {
+        padding:5px;
+        border-bottom:2px solid white;
+        border-right:2px solid white;
+        color:white;
+        text-align:center;
+        background-color:rgb(14, 18, 29);
+        font-size:12px;
+    }
+    #langs th {
+        background-color:rgb(230, 20, 58);
+        border:rgb(230, 20, 58);
+        border-bottom:2px solid white;
+    }
+     #overseas th {
+        background-color:rgb(18, 143, 87);
+        border:rgb(18, 143, 87);
+        border-bottom:2px solid white;
+    }
+    #list {
+        border:2px solid white;
+        border-collapse:separate;
+        border-spacing:0;
+        overflow:hidden;
+        border-radius:10px;
+        background-color:white;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    #list th, #list td {
+        padding:10px;
+        border-bottom:1px solid white;
+        border-right:1px solid white;
+        color:white;
+        text-align:center;
+        background-color:rgb(14, 18, 29);
+        font-size:20px;
+    }
+    #list th {
+        background-color:rgb(18, 143, 87);
+        border:rgb(18, 143, 87);
+        border-bottom:1px solid white;
+    }
+    #names:hover {
+        background-color:rgb(18, 143, 87);
+        color:white;
+        font-weight:bold;
+        text-decoration:underline dotted;
+    }
+    i {
+        font-weight:bold;
+    }
+    country {
+        text-decoration: underline dotted;
+        font-weight:bold;
+        cursor:pointer;
+    }
+    a {
+        color:white;
+        text-decoration:underline dotted;
+        font-weight:bold;
+        cursor:pointer;
+    }
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
         border:3px solid white;
         background-color:rgb(14, 18, 29);
+        height:300px;
+        box-shadow:0 5px 10px rgb(18, 143, 87);
+        border-radius:30px;
+        padding:10px;
+        float:left;
+        width: calc(16% - 38px);
+        margin:0 10px;
     }
-    #cities:hover {
-        border:3px solid white;
+    .topcities {
+        width: 100%;
+    }
+    .cities1:hover, .cities2:hover, .cities3:hover, .cities4:hover, .cities5:hover, .cities6:hover {
         background-color:white;
         color:rgb(14, 18, 29);
+    }
+    .cityimgs {
+        border-radius:20px;
+        width:100%;
+        height:40%;
     }
    #link {
         color:white;
@@ -83,103 +205,442 @@
         text-decoration:underline;
         cursor:pointer;
     }
+    .rights {
+        float:left;width:50%;
+    }
+    .lefts {
+        float:left;width:50%;
+    }
+    .section {
+        height:auto;
+        display:flow-root;
+        position:relative;
+    }
+    .image {
+        border-top-left-radius:2000px;border-bottom-left-radius:2000px;height:100%;width:90%;
+        object-fit:cover;
+        object-position:left;
+        position:absolute;
+        right:0;
+    }
+    .imagediv {
+        position:absolute;top:0;bottom:0;right:0;
+    }
+    .headings {
+        text-align:left;
+    }
+    @media only screen and (max-width: 1100px) {
+        .lefts, .rights {
+            width:100%;
+        }
+        .image {
+            border-radius:30px;
+            border:3px solid white;
+            padding:10px;
+            height:100%;
+            object-fit:cover;
+            object-position:center;
+            width:96.5%;
+        }
+        .imagediv, .image {
+            position:relative;
+        }
+        .section {
+            height:auto;
+        }
+        .headings {
+            text-align:center;
+        }
+    }
+    @media only screen and (max-width: 1290px) {  
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
+            width:calc(33% - 53px);
+            height:auto;
+            margin-bottom:40px;
+        }
+    .cityimgs {
+            height:200px;
+        }
+    }
+    @media only screen and (max-width: 1225px) {  
+    .cities1, .cities2, .cities3, .cities4, .cities5, .cities6 {
+            width:calc(100% - 40px);
+            height:auto;
+            margin-bottom:40px;
+        }
+    .cityimgs {
+            height:auto;
+        }
+    }
+    g {
+        cursor:pointer;
+    }
 </style>
     </head>
-    <body style="background-color:rgb(14, 18, 29);">
-<p id="top"></p>
-<ul>
+    <body style="color:white;margin-left:60px;margin-right:60px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; background-color:rgb(14, 18, 29);">
+    <p id="pagetop"></p>    
+    <div style="display:flex;width:100vw;align-items:center;justify-content:center;margin-left:-60px;">
+    <ul style="width:99vw;">
     <li title="Terranium"><a href="index.html"><img src="/Favicon.svg" height="40px" style="margin-left:7px;"></a></li>
     <li title="Home"><a href="index.html"><b>Home</b></a></li>
     <li title="About"><a href="about.html"><b>About</b></a></li>
     <li title="Maps"><a href="map.html"><b>Maps</b></a></li>
     <li title="News"><a href="news.html"><b>News</b></a></li>
 </ul>
-<img src="North America.svg" title="North America" usemap="#namerica" height="401px" style="float:right;margin-top:90px;margin-right:8px;">
-<map name="namerica">
-    <area shape="poly" style="cursor:pointer;" title="Canada" coords="539,3,479,3,402,15,325,27,268,56,240,64,219,58,161,106,177,113,160,141,165,167,299,167,319,173,343,180,346,188,342,201,335,206,351,203,358,198,368,196,380,189,395,188,411,174,416,181,417,188,417,196,442,187,470,179,481,180,483,173,482,142,463,108,493,74,463,42,503,16" onclick="getCountry('Canada')">
-    <area shape="poly" style="cursor:pointer;" title="United States of America" onclick="getCountry('USA')" coords="181,166,300,166,320,173,328,174,338,179,342,182,342,187,342,199,336,203,334,206,341,208,357,201,357,198,373,194,380,189,393,189,398,187,403,183,410,175,414,177,413,183,414,190,398,196,397,205,395,210,386,210,374,214,368,221,360,232,359,244,349,246,324,265,326,289,320,301,317,300,311,285,315,279,309,272,302,276,299,271,284,273,286,278,264,275,253,279,244,285,242,295,233,292,233,286,227,275,220,272,217,277,211,275,211,268,207,262,197,262,194,264,183,264,169,259,169,256,156,257,145,247,144,240,141,222,152,201,165,182,169,170,177,172">
-    <area shape="poly" style="cursor:pointer;" title="United States of America (Alaska)" onclick="getCountry('USA')" coords="214,59,173,51,120,64,92,77,90,84,70,98,66,108,78,115,58,125,32,133,47,137,97,120,103,112,121,109,136,104,145,109,161,111,164,118,164,133,173,130,173,112,165,114,164,107,158,106,176,90">
-    <area shape="poly" style="cursor:pointer;" title="United States of America (Hawaii)" onclick="getCountry('USA')" coords="39,330,44,327,32,317,26,321,34,324">
-    <area shape="poly" style="cursor:pointer;" title="Central America and the Caribbean" href="central america and caribbean.html" coords="323,401,307,401,255,362,254,360,255,355,258,352,264,351,260,345,262,344,262,342,271,341,276,338,278,339,288,321,299,314,311,309,320,311,328,292,335,288,346,296,354,309,359,327,370,329,383,335,393,336,407,334,410,342,414,358,422,365,418,373,410,384,400,387,354,390">
+</div>
+<hr style="margin:50px 0;">
+<a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:20px;text-decoration:none;">< Maps</a>
+<input id="searchbar" list="searchcountry" style="margin-left:18px;width:250px;color:rgb(18, 143, 87);border:2px dashed white;border-radius:100px;padding:10px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" type="text" placeholder="search for a country in north america">
+<button id="searchbtn" style="margin-left:-37px;background-color:rgb(18, 143, 87);border-radius:100000000px;border:none;padding:7px;padding-left:9px;padding-right:9px;"><img src="https://uxwing.com/wp-content/themes/uxwing/download/user-interface/search-magnifying-glass-white-icon.png" height="12px" width="12px"></button>
+<script>
+    const randomized = {
+        1: `search for a country in north america`,
+        2: `get started with a quick search`,
+        3: `for those of you who can't read a map`,
+        4: `imagine not being able to read a map`,
+        5: `go pick from the map instead`,
+    };
+    const interval = setInterval (() => {
+        let rand = Math.floor(Math.random() * 5) + 1;
+    document.getElementById('searchbar').setAttribute("placeholder", randomized[rand]);
+    }, 3000);
+</script>
+<datalist id="searchcountry">
+    <option>Algeria</option>
 
-</map><br>
-<a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;margin-left:60px;font-size:20px;text-decoration:none;">< Maps</a>
-<h1 id="continent" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:60px;color:white;margin-left:60px;margin-top:20px"><b>North America</b></h1>
 
-<table style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
-    <tr>
-        <th><b>Land Area (km2)</b></th>
-        <th>GDP</th>
-        <th>Population</th>
-        <th id="rank">Countries</th>
-    </tr>
-    <tr>
-        <td id="area">23,486,093</th>
-        <td id="gdp">US $32.3Tr</th>
-        <td id="pop">628,375,233</th>
-        <td id="num">24</th>
-    </tr>
-</table><br>
-<p id="info" style="font-size:18px;margin-left:60px;margin-right:800px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;"><abbr title="Europe">
-    <b>Europe</b></abbr> is the 6th largest continent by area, but one of the most significant continents on the planet. 
-    Over the past millenium, European countries have had an image of being colonizers, with the greatest colonial powers 
-    the world has ever seen, like the British, the French, the Spanish, and many others. <br>Europe has played an important
-role in world history, with great empires like the Romans and the Greeks in the past, and with the discovery of the "New World."
-It is also the birthplace of the industrial revolution, and has contributed to countless scientific breakthroughs with personalities
-like Sir Isaac Newton, Albert Einstein, and many others.</p><br><br><br><hr><br>
-<img src="https://www.travelandleisure.com/thmb/H5dJy0Io4SP3-eVtMjIap3__iRk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-bacharach-germany-BEAUTEURO0525-1e9642ff13c34bf4a9a6d9e04d8b0fe7.jpg" style="float:right;width:720px;margin-top:35px;margin-right:-8px;border-top-left-radius:400px;border-bottom-left-radius:400px;">
-<h1 style="margin-left:60px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Geology and Geography</h1>
-<p style="font-size:18px;margin-left:60px;margin-right:800px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
-    Geologically, Europe is not a continent by itself. It sits on the western <abbr title="A landform with waterbodies bordering it on 3 sides"><b>peninsula</b></abbr> of the Eurasian tectonic plate, 
-    most of which is occupied by <a href="asia.html" style="color:white"><abbr title="Asia"><b>Asia</b></abbr></a>. Europe is often considered a separate 
-    continent because of the cultural and historical difference from Asia. The "continent" 
-    is separated from Asia by the Ural mountain range in Russia and Kazakhstan, the Caucasus mountains between Russia and Georgia, 
-    and separated from Africa across the Mediterranean Sea and the Strait of Gibraltar. The highest point in the continent, contrary 
-    to popular belief, is Mount Elbrus (Caucasus Range) on the Russia-Georgia border, at 5,642 m. However, the Caucasus range is divided
-    between Europe and Asia, and what continent Mount Elbrus belongs to is debatable. The tallest peak in Europe proper is often considered to be
-    Mont Blanc (French Alps), standing at 4,807 m. 
-    The most notable physical features on the European peninsula are the mountain ranges of the Alps, the Ural, the Caucasus, 
-    the Pyrenees, and the Carpathians, and the major rivers, some of them the Danube, the Rhine, and the continent's longest: 
-    the Volga river in Russia. The northern peninsula(s) of the continent, also known as the region of Scandinavia, is covered
-    by tundra and permafrost, whereas the southernmost regions along the Mediterranean coast are home to scenic, tropical-style 
-    beaches and islands, the largest being Sicily, and Sardinia (Italy), and the Balearic Islands (Spain).
+</datalist>
+<script>
+const searchcountries = [`Algeria`, ];
+const input = document.getElementById('searchbar');
+const button = document.getElementById('searchbtn');
+
+    button.addEventListener("click", function(enter) {
     
-    <br><br><br><br><p><br><hr>
+        if (searchcountries.includes(input.value)) {
+            if (input.value == "São Tomé and Principé") {
+                getCountry('SaoTomeAndPrincipe');
+            } else if (input.value == "Sao Tome and Principe") {
+                getCountry('SaoTomeAndPrincipe');
+            } else if (input.value == "Côte d'Ivoire") {
+                getCountry('IvoryCoast');
+            } else if (input.value == "Central African Republic (CAR)") {
+                getCountry('CAR');
+            } else if (input.value == "Democratic Republic of the Congo (DRC)") {
+                getCountry('DRC');
+            } else if (input.value == "Republic of the Congo") {
+                getCountry('CongoBrazzaville');
+            } else {
+            let value = input.value;
+            let refinedvalue = value.replace(" ", "")
+            getCountry(refinedvalue);
+            };
+        } else {
+        alert("Please select a country from the list provided.");
+        };
+    });
+
+    input.addEventListener("keydown", function(enter) {
+    
+    if (event.key === "Enter") {
+        if (searchcountries.includes(input.value)) {
+            if (input.value == "São Tomé and Principé") {
+                getCountry('SaoTomeAndPrincipe');
+            } else if (input.value == "Sao Tome and Principe") {
+                getCountry('SaoTomeAndPrincipe');
+            } else if (input.value == "Côte d'Ivoire") {
+                getCountry('IvoryCoast');
+            } else if (input.value == "Central African Republic (CAR)") {
+                getCountry('CAR');
+            } else if (input.value == "Democratic Republic of the Congo (DRC)") {
+                getCountry('DRC');
+            } else if (input.value == "Republic of the Congo") {
+                getCountry('CongoBrazzaville');
+            } else {
+            let value = input.value;
+            let refinedvalue = value.replace(" ", "")
+            getCountry(refinedvalue);
+            };
+        } else {
+        alert("Please select a country from the list provided.");
+        };
+    }});
+</script>
+<div class="section">
+<div class="lefts">
+    <h1 id="continent" class="headings" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:60px;color:white;margin-top:20px;"><b id="pagetitle">North America</b></h1>
+    <p id="tohide" class="headings" style="font-size:18px;margin-top:-30px;margin-bottom:30px;">Click on a country from the map, or use the search bar, or pick from the <a href="#cities1" style="color:white;">List of Countries</a></p>
+<table id="top" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+       <tr id="flags">
+        
+    </tr>
+    <tr>
+        <th><b>Land Area (km²)</b></th>
+        <th>GDP</th>
+        <th>Population (2026)</th>
+        <th id="capital">Countries</th>
+    </tr>
+    <tr>
+        <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">29,740,771</td>
+        <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $3.67 trillion</td>
+        <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">1,584,985,262</td>
+        <td style="cursor:pointer" onclick="copycap()" id="cap">idk 48 maybe 52</td>
+    </tr>
+
+</table>
+<script>
+    function copyarea () {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('area').innerHTML;
+        navigator.clipboard.writeText(country + `'s Area: ` + data + " km²");
+        alert("Text copied!");
+    };
+    function copygdp () {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('gdp').innerHTML;
+        navigator.clipboard.writeText(country + `'s GDP: ` + data);
+        alert("Text copied!");
+    };
+     function copypop () {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('pop').innerHTML;
+        navigator.clipboard.writeText(country + `'s Population: ` + data);
+        alert("Text copied!");
+    };
+    function copycap() {
+        if (document.getElementById('pagetitle').innerHTML != "North America") {
+        let country = document.getElementById('pagetitle').innerHTML;
+        let data = document.getElementById('cap').innerHTML;
+        navigator.clipboard.writeText(data + " is the capital city of " + country);
+        alert("Text copied!");
+        };
+    };
+</script>
+
+<br>
+<p id="info" style="font-size:18px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+    [Enter text here]
+</p>
+</div>
+
+
+
+
+<div class="rights imagediv" style="top:0;bottom:0;right:0">
+<svg id="svg" width="100%" height="100%" style="border-radius:30px;" viewBox="0 0 638 353" class="asiamap">
+    <image id="countrymap" href="North America.svg" height="100%" style="float:left;" />
+    <title id="countrytitle">North America</title>
+<g onclick="getCountry('USA')"><title>United States of America</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Mexico')"><title>Mexico</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Canada')"><title>Canada</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Guatemala')"><title>Guatemala</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Haiti')"><title>Haiti</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('DominicanRepublic')"><title>Dominican Republic</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Honduras')"><title>Honduras</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Cuba')"><title>Cuba</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Nicaragua')"><title>Nicaragua</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('ElSalvador')"><title>El Salvador</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('CostaRica')"><title>Costa Rica</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Panama')"><title>Panama</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Jamaica')"><title>Jamaica</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('TrinidadAndTobago')"><title>Trinidad and Tobago</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Belize')"><title>Belize</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Bahamas')"><title>Bahamas</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Barbados')"><title>Barbados</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('SaintLucia')"><title>Saint Lucia</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Grenada')"><title>Grenada</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('SaintVincentAndTheGrenadines')"><title>Saint Vincent and the Grenadines</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('AntiguaAndBarbuda')"><title>Antigua and Barbuda</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Dominica')"><title>Dominica</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Greenland')"><title>Greenland</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('SaintKittsAndNevis')"><title>Saint Kitts and Nevis</title><polygon fill="transparent" points=""/></g>
+
+</svg>
+
+</div>
+</div>
+
+
+<hr style="margin:40px 0 20px 0;">
+
+<div id="geoinfo" class="section">
+<div class="lefts">
+
+<h1 class="headings" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Geology and Geography</h1>
+<p id="geo" style="font-size:18px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+    [Enter text here]
+</p>
+    
+    </div>
+
+
+    <div class="rights imagediv">
+    <img id="geoimg" style="max-height:100vh" class="image" src="https://preview.redd.it/whats-the-best-asian-country-youve-visited-v0-fyw7u751d9cg1.jpeg?auto=webp&s=51b3d1a6c8a1c27030871d0f9d3966bf31fefa10">
+</div>
+</div>
 <script>
 
 function getCountry(countryname) {
+    const nolangs = [];
+    const nothing = [];
     let area = {
-        USA: "9,147,420",
-Mexico: "1,943,945",
-Canada: "9,093,507",
-Greenland: "2,166,086",
-SaintPierreAndMiquelon: "242"
+       
     };
     let gdp = {
-        France: "3.60Tr",
-        UK: "4.26Tr",
-        Spain: "2.09Tr"
+       
     };
     let info = {
-        France: "France is a diverse and historic country located in Western Europe, renowned globally for its rich culture, iconic landmarks, and world-class cuisine. From the bustling, romantic streets of its capital, Paris, to the sun-drenched lavender fields of Provence and the dramatic peaks of the French Alps, the nation offers a vast array of landscapes and experiences. As the world’s most visited country, it seamlessly blends deep-rooted historical significance—visible in its grand châteaux and museums like the Louvre—with a modern, leading role in international fashion, art, and philosophy."
-    }
-    let pop = {
-       USA: "349,035,494",
-Mexico: "132,997,658",
-Canada: "40,467,728",
-Greenland: "55,629",
-SaintPierreAndMiquelon: "5,513"
-    };
 
-document.getElementById('continent').innerHTML = countryname;
+        };
+    let pop = {
+      
+    };
+    let names = {
+        
+    };
+    let caps = {
+        USA: "Washington, D.C.",
+Mexico: "Mexico City",
+Canada: "Ottawa",
+Guatemala: "Guatemala City",
+Haiti: "Port-au-Prince",
+DominicanRepublic: "Santo Domingo",
+Honduras: "Tegucigalpa",
+Cuba: "Havana",
+Nicaragua: "Managua",
+ElSalvador: "San Salvador",
+CostaRica: "San José",
+Panama: "Panama City",
+Jamaica: "Kingston",
+TrinidadAndTobago: "Port of Spain",
+Belize: "Belmopan",
+Bahamas: "Nassau",
+Barbados: "Bridgetown",
+SaintLucia: "Castries",
+Grenada: "Saint George's",
+SaintVincentAndTheGrenadines: "Kingstown",
+AntiguaAndBarbuda: "Saint John's",
+Dominica: "Roseau",
+Greenland: "Nuuk",
+SaintKittsAndNevis: "Basseterre",
+    };
+    let flag = {
+        USA: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/330px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Mexico: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Mexico.svg/1280px-Flag_of_Mexico.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Canada: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_Canada_%28Pantone%29.svg/1280px-Flag_of_Canada_%28Pantone%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Guatemala: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Flag_of_Guatemala.svg/250px-Flag_of_Guatemala.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Haiti: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Flag_of_Haiti.svg/1280px-Flag_of_Haiti.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+DominicanRepublic: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_the_Dominican_Republic.svg/1280px-Flag_of_the_Dominican_Republic.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Honduras: "https://upload.wikimedia.org/wikipedia/commons/7/79/Flag_of_Honduras_%281949%E2%80%932022%2C_2026%E2%80%93present%29.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+Cuba: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgbmkbpI1JqnEGB4Nrs0bqFV3clkkFrfsT-hzlv1_sPw&s=10",
+Nicaragua: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Nicaragua.svg/1280px-Flag_of_Nicaragua.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+ElSalvador: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Flag_of_El_Salvador.svg/1280px-Flag_of_El_Salvador.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+CostaRica: "https://upload.wikimedia.org/wikipedia/commons/f/f2/Flag_of_Costa_Rica.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+Panama: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Flag_of_Panama.svg/1280px-Flag_of_Panama.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Jamaica: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_Jamaica.svg/1280px-Flag_of_Jamaica.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+TrinidadAndTobago: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Flag_of_Trinidad_and_Tobago.svg/330px-Flag_of_Trinidad_and_Tobago.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+Belize: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Flag_of_Belize.svg/1280px-Flag_of_Belize.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Bahamas: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Flag_of_the_Bahamas.svg/1280px-Flag_of_the_Bahamas.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Barbados: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_Barbados.svg/1280px-Flag_of_Barbados.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+SaintLucia: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Saint_Lucia.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+Grenada: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_Grenada.svg/1280px-Flag_of_Grenada.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+SaintVincentAndTheGrenadines: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Flag_of_Saint_Vincent_and_the_Grenadines.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+AntiguaAndBarbuda: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPwUmCO8Q5gc9xqyTfCH8ISVwdaZMwtdpNHEFYqLjjIw&s=10",
+Dominica: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Flag_of_Dominica.svg/1280px-Flag_of_Dominica.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Greenland: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScfbS-_IGyGqoFOux_EmasDc_-UH5pHpwNH9f3Krjv2w&s=10",
+SaintKittsAndNevis: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_Saint_Kitts_and_Nevis.svg/1280px-Flag_of_Saint_Kitts_and_Nevis.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+        };
+    let geo = {
+        
+    };
+    let geoimg = {
+        
+    };
+    let topcities = {
+
+        };
+    let etymology = {
+        
+    };
+    let tohide;
+    if (countryname == 'Russia') {
+        tohide = "*Transcontinental country; Asian east of the Ural Range (Siberia)"
+    } else if (countryname == 'Turkey') {
+        tohide = "*Transcontinental country; Asian east/south of the Bosphorus and Dardanelles Straits and the Sea of Marmara (Anatolia)"
+    } else {
+        tohide = "";
+    }
+document.getElementById('pagetitle').innerHTML = names[countryname];
 document.getElementById('area').innerHTML = area[countryname];
-document.getElementById('gdp').innerHTML = "US $" + gdp[countryname];
+if (countryname == "WesternSahara") {
+document.getElementById('gdp').innerHTML = gdp[countryname];
+} else {
+document.getElementById('gdp').innerHTML = "US " + gdp[countryname];
+};
 document.getElementById('pop').innerHTML = pop[countryname];
-document.getElementById('rank').innerHTML = "Rank (World)";
+document.getElementById('capital').innerHTML = "Capital City";
+document.getElementById('cap').innerHTML = caps[countryname];
 document.getElementById('back').innerHTML = "< Maps < North America";
 document.getElementById('back').href = "";
+document.getElementById('backbutton').href = "";
 document.getElementById('info').innerHTML = info[countryname];
-document.getElementById('title').innerHTML = countryname + " - Terranium";
+document.getElementById('title').innerHTML = names[countryname] + " - Terranium";
+document.getElementById('countrieslist').innerHTML = "";
+document.getElementById('tohide').innerHTML= tohide;
+document.getElementById('svg').setAttribute("viewBox", "0 0 590 420");
+document.getElementById('svg').style = "margin-left:80px;";
+document.getElementById('svg').innerHTML = `<image id="countrymap" href="countrymaps/`+countryname+`.svg" height="100%" width="75%" style="float:left;" />
+    <title id="countrytitle">`+names[countryname]+`</title>`;
+document.getElementById('flags').innerHTML = `<td colspan="4"><img width="50%" style="border-radius:15px;" src="` + flag[countryname] + `" title="Flag of `+ names[countryname] +`"></td>`;
+document.getElementById('geo').innerHTML = geo[countryname];
+document.getElementById('geoimg').setAttribute("src", geoimg[countryname]);
+document.getElementById('city1').innerHTML = topcities[countryname + "1"];
+document.getElementById('city1').style = "margin-top:5px";
+document.getElementById('city2').innerHTML = topcities[countryname + "2"];
+document.getElementById('city2').style = "margin-top:5px";
+document.getElementById('city3').innerHTML = topcities[countryname + "3"];
+document.getElementById('city3').style = "margin-top:5px";
+document.getElementById('city4').innerHTML = topcities[countryname + "4"];
+document.getElementById('city4').style = "margin-top:5px";
+document.getElementById('city5').innerHTML = topcities[countryname + "5"];
+document.getElementById('city5').style = "margin-top:5px";
+document.getElementById('city6').innerHTML = topcities[countryname + "6"];
+document.getElementById('city6').style = "margin-top:5px";
+document.getElementById('desc1').innerHTML = "";
+document.getElementById('desc2').innerHTML = "";
+document.getElementById('desc3').innerHTML = "";
+document.getElementById('desc4').innerHTML = "";
+document.getElementById('desc5').innerHTML = "";
+document.getElementById('desc6').innerHTML = "";
+document.getElementById('cityimg1').setAttribute("src", topcities[countryname + "img1"]);
+document.getElementById('cityimg2').setAttribute("src", topcities[countryname + "img2"]);
+document.getElementById('cityimg3').setAttribute("src", topcities[countryname + "img3"]);
+document.getElementById('cityimg4').setAttribute("src", topcities[countryname + "img4"]);
+document.getElementById('cityimg5').setAttribute("src", topcities[countryname + "img5"]);
+document.getElementById('cityimg6').setAttribute("src", topcities[countryname + "img6"]);
+document.getElementById('cities1').style = "height:auto;";
+document.getElementById('cities2').style = "height:auto;";
+document.getElementById('cities3').style = "height:auto;";
+document.getElementById('cities4').style = "height:auto;";
+document.getElementById('cities5').style = "height:auto;";
+document.getElementById('cities6').style = "height:auto;";
+document.getElementById('etym').innerHTML = etymology[countryname];
+document.getElementById('etymimg').setAttribute("src", etymology[countryname + "img"]);
+document.getElementById('languages').innerHTML = languages[countryname];
+document.getElementById('langs').innerHTML = languages[countryname + "table"];
+document.getElementById('langimg').setAttribute("src", languages[countryname + "img"]);
+if (nothing.includes(countryname)) {
+document.getElementById('langetym').innerHTML = '';
+document.getElementById('languagesinfo').innerHTML = '';
+document.getElementById('cities').innerHTML = '';
+document.getElementById('geoinfo').innerHTML = 'Nothing here yet... explore more countries in <a href="north america.html">North America</a>';
+};
+if (nolangs.includes(countryname)) {
+document.getElementById('cities').innerHTML = 'More on Languages, Etymology, and Cultures to come soon... explore more countries in <a href="north america.html">North America</a>';
+document.getElementById('langetym').innerHTML = '';
+document.getElementById('languagesinfo').innerHTML = '';
+};
+
 }
 
 function back() {
@@ -188,73 +649,550 @@ function back() {
     } else {
         document.getElementById('back').getAttribute('href') = "map.html";
     }
-}
-    let name =  document.getElementById('continent').innerHTML;
-    name = "Name: " + name;
-    document.getElementById('text').innerHTML = name;
+};
 </script>
 
-<h1 style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;margin-left:60px;"><b>Top Cities</b></h1>
-<div style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
-    <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87); float:left;border-radius:30px;padding:10px;margin-left:60px;">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mexico_City_Reforma_Street.jpg/1280px-Mexico_City_Reforma_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" width="230px" height="185px" style="border-radius:20px;">
-        <h3>Mexico City</h3>
-        <p>The capital city of Russia, and <br>the most populous city in Europe</p>
+<hr style="margin:40px 0 20px 0;">
+
+<div id="cities" class="section">
+<h1 class="headings" style="color:white;"><b>Top Cities</b></h1>
+<div class="topcities" style="color:white;">
+    <div id="cities1" class="cities1">
+        <img id="cityimg1" class="cityimgs" src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=400%2Cheight=265%2Cdpr=2/tour_img/d5f22a3070c05b8debb170287637b7ba4adad3104fa1cdc81665cc46ab00f906.jpg">
+        <h3 id="city1">Mexico City<p style="margin-bottom:-14px;font-size:12px;margin-top:0px;">Ciudad de México</p></h3>
+        <p id="desc1"></p>
     </div>
-    <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  margin-left:32px;float:left;border-radius:30px;padding:10px;">
-        <img src="https://assets.ace.aaa.com/is/image/aceaaa/getty-981808424-times-square-new-york-city:hero-full-width-1200x800" width="230px" height="185px" style="border-radius:20px;">
-        <h3>New York City</h3>
-        <p>The largest city in Turkey,<br>formerly known as Constantinople</p>
+    <div id="cities2" class="cities2">
+        <img id="cityimg2" class="cityimgs" src="https://assets.ace.aaa.com/is/image/aceaaa/getty-981808424-times-square-new-york-city:hero-full-width-1200x800">
+        <h3 id="city2">New York City</h3>
+        <p id="desc2"></p>
     </div>
-     <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  margin-left:32px;float:left;border-radius:30px;padding:10px;">
-        <img src="https://www.civitatis.com/blog/wp-content/uploads/2025/04/shutterstock_2535144821-1280x853.jpg" width="230px" height="185px" style="border-radius:20px;">
-        <h3>Los Angeles</h3>
-        <p>The capital city of the <abbr title="The United Kingdom"><b><uk onclick="getCountry('UK')" style="cursor:pointer;">United<br>Kingdom</uk></b></abbr>, home to the famous Big Ben</p>
+     <div id="cities3" class="cities3">
+        <img  id="cityimg3" class="cityimgs" src="https://www.tripsavvy.com/thmb/UfG0_2WB67pErEqfIQMvEjV4W20=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-947698310-1729da81e58f40058a9e45ba82532d57-2f992696318c42cbbd595ef3ec1043fd.jpg">
+        <h3 id="city3">Los Angeles</h3>
+        <p id="desc3"></p>
     </div>
-     <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  margin-left:32px;float:left;border-radius:30px;padding:10px;">
-        <img src="https://www.grayline.com/wp-content/uploads/2023/11/shutterstock_2530655767-scaled.jpg" width="230px" height="185px" style="border-radius:20px;">
-        <h3>Toronto</h3>
-        <p>The capital and largest city<br>of <abbr title="France"><b><france onclick="getCountry('France')" style="cursor:pointer;">France</france></b></abbr>, and one of the most<br>visited cities in the world.</p>
+     <div id="cities4" class="cities4">
+        <img  id="cityimg4" class="cityimgs" src="https://cdn.getyourguide.com/image/format=avif%2Cfit=cover%2Cgravity=auto%2Cquality=60/dam/BCC-2024-EXPLORER-TORONTO-BEST%20PLACES%20TO%20VISIT-HEADER-MOBILE.jpg">
+        <h3 id="city4">Toronto</h3>
+        <p id="desc4"></p>
     </div>
-     <div id="cities" style="width:230px;margin-bottom:50px; height:350px;box-shadow:0 5px 20px rgb(18, 143, 87);  float:right;border-radius:30px;padding:10px;margin-right:60px;">
-        <img src="https://cdn.sanity.io/images/nxpteyfv/goguides/834eeae1c27096280276c2de01bcfda083a29b68-1600x1066.jpg" width="230px" height="185px" style="border-radius:20px;">
-        <h3>Santo Domingo</h3>
-        <p>The capital city of <abbr title="Spain"><b><spain onclick="getCountry('Spain')" style="cursor:pointer;">Spain</spain></b></abbr><br>known for its diversity in<br>arts and culture</p>
+     <div id="cities5" class="cities5">
+        <img id="cityimg5"  class="cityimgs" src="https://dynamic-media.tacdn.com/media/photo-o/2e/f4/67/bd/caption.jpg?w=674&h=446&s=1">
+        <h3 id="city5">Santo Domingo</h3>
+        <p id="desc5"></p>
+    </div>
+     <div id="cities6" class="cities6">
+        <img id="cityimg6"  class="cityimgs" src="https://cdn.getyourguide.com/image/format=avif%2Cfit=cover%2Cgravity=auto%2Cquality=60/dam/iStock-2193434964-2-edited-HEADER%20MOBILE.jpg">
+        <h3 id="city6">Guadalajara</h3>
+        <p id="desc6"></p>
     </div>
 </div>
-<hr style="margin-top:447px;">
-<h1 style="margin-left:60px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">History</h1>
-<p style="font-size:18px;margin-left:60px;margin-right:900px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+</div>
 
-</p>
 
-<div style="color:white;font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">    
-    <div style="margin-top:80px;float:left; padding:70px;width:242px;height:200px;margin-left:-10px;padding-top:10px;background-color:rgb(0, 0, 0);">
-    <h3><b>Contact Us:</b></h3>
-    <p><b>Email:</b><br><a id="link" href="mailto:vihaan.g.kamat@gmail.com" target="_blank">vihaan.g.kamat@gmail.com</a> </p>
-    <p><b>Address:</b><br><addr id="link">123 Main Street,<br>Toronto, ON<br>Canada</addr></p>
-    <p><b>Phone:</b><br><phonethingy id="link">(647) 123 4567</phonethingy></p>
+
+<div class="section" id="countrieslist">
+    <hr id="listbm" style="margin:40px 0 20px 0;">
+<details style="margin-bottom:-20px;">
+<summary class="headings" style="font-size:32px;color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;cursor:pointer;"><b>List of Countries</b></summary>
+<br><table id="list" width="100%">
+    <tr>
+        <th width="1%"><b>#</b></th>
+        <th>Name</th>
+        <th>Population (2026)</th>
+        <th>Land Area</th>
+        <th>Population Density</th>
+        <th>GDP (USD)</th>
+        <th>GDP Per Capita (USD)</th>
+    </tr>
+</table>
+
+</details>
+</div>
+<script>
+    let area = {
+      1: "910,768",
+2: "1,096,570",
+3: "995,450",
+4: "2,267,048",
+5: "885,800",
+6: "1,214,470",
+7: "569,140",
+8: "1,731,671",
+9: "197,100",
+10: "2,381,740",
+11: "1,246,700",
+12: "446,300",
+13: "786,380",
+14: "227,533",
+15: "581,540",
+16: "318,003",
+17: "472,710",
+18: "1,266,700",
+19: "1,220,190",
+20: "273,800",
+21: "94,080",
+22: "743,398",
+23: "1,259,200",
+24: "627,337",
+25: "192,530",
+26: "386,847",
+27: "245,717",
+28: "110,622",
+29: "24,668",
+30: "25,680",
+31: "644,329",
+32: "155,360",
+33: "54,385",
+34: "71,620",
+35: "1,759,540",
+36: "341,500",
+37: "96,320",
+38: "622,984",
+39: "1,030,700",
+40: "101,000",
+41: "823,290",
+42: "10,120",
+43: "257,667",
+44: "566,730",
+45: "30,355",
+46: "28,120",
+47: "28,051",
+48: "17,204",
+49: "2,030",
+50: "23,180",
+51: "1,862",
+52: "266,000",
+53: "4,033",
+54: "964",
+55: "455",
+    };
+    let pop = {
+       1: "242,431,832",
+2: "138,902,185",
+3: "120,101,175",
+4: "116,452,162",
+5: "72,563,780",
+6: "65,453,084",
+7: "58,636,412",
+8: "53,282,719",
+9: "52,761,470",
+10: "48,028,334",
+11: "40,215,180",
+12: "38,762,441",
+13: "36,639,850",
+14: "35,697,557",
+15: "33,522,052",
+16: "33,494,346",
+17: "30,640,817",
+18: "28,814,878",
+19: "25,932,275",
+20: "24,601,700",
+21: "22,785,535",
+22: "22,521,915",
+23: "21,560,380",
+24: "20,305,907",
+25: "19,366,548",
+26: "17,273,580",
+27: "15,441,992",
+28: "15,170,420",
+29: "14,889,693",
+30: "14,729,157",
+31: "12,436,037",
+32: "12,415,138",
+33: "9,930,918",
+34: "8,996,744",
+35: "7,539,852",
+36: "6,637,786",
+37: "5,853,949",
+38: "5,698,984",
+39: "5,461,319",
+40: "3,682,669",
+41: "3,153,246",
+42: "2,884,079",
+43: "2,647,400",
+44: "2,603,388",
+45: "2,389,336",
+46: "2,297,808",
+47: "1,984,468",
+48: "1,269,859",
+49: "1,265,059",
+50: "1,199,459",
+51: "899,010",
+52: "610,813",
+53: "529,630",
+54: "244,994",
+55: "134,959",
+    };
+    let names = {
+      1: "Nigeria",
+2: "Ethiopia",
+3: "Egypt",
+4: "Democratic Republic of the Congo",
+5: "Tanzania",
+6: "South Africa",
+7: "Kenya",
+8: "Sudan",
+9: "Uganda",
+10: "Algeria",
+11: "Angola",
+12: "Morocco",
+13: "Mozambique",
+14: "Ghana",
+15: "Madagascar",
+16: "Côte d'Ivoire",
+17: "Cameroon",
+18: "Niger",
+19: "Mali",
+20: "Burkina Faso",
+21: "Malawi",
+22: "Zambia",
+23: "Chad",
+24: "Somalia",
+25: "Senegal",
+26: "Zimbabwe",
+27: "Guinea",
+28: "Benin",
+29: "Rwanda",
+30: "Burundi",
+31: "South Sudan",
+32: "Tunisia",
+33: "Togo",
+34: "Sierra Leone",
+35: "Libya",
+36: "Republic of the Congo",
+37: "Liberia",
+38: "Central African Republic",
+39: "Mauritania",
+40: "Eritrea",
+41: "Namibia",
+42: "Gambia",
+43: "Gabon",
+44: "Botswana",
+45: "Lesotho",
+46: "Guinea-Bissau",
+47: "Equatorial Guinea",
+48: "Eswatini",
+49: "Mauritius",
+50: "Djibouti",
+51: "Comoros",
+52: "Western Sahara",
+53: "Cabo Verde",
+54: "São Tomé and Principé",
+55: "Seychelles",
+    };
+    let dens = {
+       1: "266",
+2: "127",
+3: "121",
+4: "51",
+5: "82",
+6: "54",
+7: "103",
+8: "31",
+9: "268",
+10: "20",
+11: "32",
+12: "87",
+13: "47",
+14: "157",
+15: "58",
+16: "105",
+17: "65",
+18: "23",
+19: "21",
+20: "90",
+21: "242",
+22: "30",
+23: "17",
+24: "32",
+25: "101",
+26: "45",
+27: "63",
+28: "137",
+29: "604",
+30: "574",
+31: "19",
+32: "80",
+33: "183",
+34: "126",
+35: "4",
+36: "19",
+37: "61",
+38: "9",
+39: "5",
+40: "36",
+41: "4",
+42: "285",
+43: "10",
+44: "5",
+45: "79",
+46: "82",
+47: "71",
+48: "74",
+49: "623",
+50: "52",
+51: "483",
+52: "2",
+53: "131",
+54: "254",
+55: "297",
+    };
+    let countrynames = {
+       1: "Nigeria",
+2: "Ethiopia",
+3: "Egypt",
+4: "DRC",
+5: "Tanzania",
+6: "SouthAfrica",
+7: "Kenya",
+8: "Sudan",
+9: "Uganda",
+10: "Algeria",
+11: "Angola",
+12: "Morocco",
+13: "Mozambique",
+14: "Ghana",
+15: "Madagascar",
+16: "IvoryCoast",
+17: "Cameroon",
+18: "Niger",
+19: "Mali",
+20: "BurkinaFaso",
+21: "Malawi",
+22: "Zambia",
+23: "Chad",
+24: "Somalia",
+25: "Senegal",
+26: "Zimbabwe",
+27: "Guinea",
+28: "Benin",
+29: "Rwanda",
+30: "Burundi",
+31: "SouthSudan",
+32: "Tunisia",
+33: "Togo",
+34: "SierraLeone",
+35: "Libya",
+36: "CongoBrazzaville",
+37: "Liberia",
+38: "CAR",
+39: "Mauritania",
+40: "Eritrea",
+41: "Namibia",
+42: "Gambia",
+43: "Gabon",
+44: "Botswana",
+45: "Lesotho",
+46: "GuineaBissau",
+47: "EquatorialGuinea",
+48: "Eswatini",
+49: "Mauritius",
+50: "Djibouti",
+51: "Comoros",
+52: "WesternSahara",
+53: "CaboVerde",
+54: "SaoTomeAndPrincipe",
+55: "Seychelles",
+    };
+    let gdppc = {
+        1: "$1,594",
+2: "$1,131",
+3: "$4,024",
+4: "$1,111",
+5: "$1,325",
+6: "$7,659",
+7: "$2,785",
+8: "$597",
+9: "$1,453",
+10: "$6,910",
+11: "$3,876",
+12: "$5,141",
+13: "$673",
+14: "$3,604",
+15: "$649",
+16: "$3,264",
+17: "$2,115",
+18: "$774",
+19: "$1,343",
+20: "$1,316",
+21: "$740",
+22: "$1,882",
+23: "$1,295",
+24: "$850",
+25: "$1,934",
+26: "$3,718",
+27: "$2,797",
+28: "$1,799",
+29: "$1,290",
+30: "$510",
+31: "$642",
+32: "$5,053",
+33: "$1,480",
+34: "$946",
+35: "$7,557",
+36: "$2,867",
+37: "$976",
+38: "$891",
+39: "$3,015",
+40: "$656",
+41: "$5,742",
+42: "$1,030",
+43: "$11,034",
+44: "$8,563",
+45: "$1,298",
+46: "$1,429",
+47: "$8,484",
+48: "$4,775",
+49: "$13,671",
+50: "$4,556",
+51: "$1,859",
+52: "N/A",
+53: "$6,556",
+54: "$4,582",
+55: "$19,157",
+    };
+    let gdp = {
+        1: "$386.67 billion",
+2: "$127.15 billion",
+3: "$442.89 billion",
+4: "$122.28 billion",
+5: "$96.18 billion",
+6: "$489.08 billion",
+7: "$151.15 billion",
+8: "$30.86 billion",
+9: "$72.24 billion",
+10: "$331.89 billion",
+11: "$157.3 billion",
+12: "$195.63 billion",
+13: "$24.77 billion",
+14: "$128.64 billion",
+15: "$20.98 billion",
+16: "$110.45 billion",
+17: "$64.81 billion",
+18: "$23.37 billion",
+19: "$34.91 billion",
+20: "$32.41 billion",
+21: "$18.31 billion",
+22: "$42.38 billion",
+23: "$25.24 billion",
+24: "$14.82 billion",
+25: "$37.08 billion",
+26: "$65.92 billion",
+27: "$45.31 billion",
+28: "$27.41 billion",
+29: "$18.67 billion",
+30: "$7.61 billion",
+31: "$7.98 billion",
+32: "$62.74 billion",
+33: "$13.14 billion",
+34: "$8.52 billion",
+35: "$56.95 billion",
+36: "$19.12 billion",
+37: "$5.72 billion",
+38: "$5.08 billion",
+39: "$14.26 billion",
+40: "$2.28 billion",
+41: "$17.94 billion",
+42: "$3.02 billion",
+43: "$25.99 billion",
+44: "$22.13 billion",
+45: "$3.1 billion",
+46: "$2.94 billion",
+47: "$14.28 billion",
+48: "$6.05 billion",
+49: "$16.94 billion",
+50: "$4.87 billion",
+51: "$1.73 billion",
+52: "N/A",
+53: "$3.39 billion",
+54: "$1.12 billion",
+55: "$2.37 billion",
+    };
+    let tr = "";
+    let i = 1;
+    while (i < 56) {
+        tr += `<tr id="` + i + `">
+     </tr>`;
+     i++;
+    };
+    document.getElementById('list').innerHTML += tr;
+    let n = 1;
+    while (n < 56) {
+        document.getElementById(n).innerHTML = `<td>` + n + `</td>
+        <td id="names" onclick="getCountry('` + countrynames[n] + `')" style="text-align:left;cursor:pointer;" width="19%"><a href="#back" style="text-decoration:none;">` + names[n] + `</a></td>
+        <td width="16%">` + pop[n] + `</td>
+        <td width="16%">` + area[n] + ` km²</td>
+        <td width="16%">` + dens[n] + ` people/km²</td>
+        <td width="16">` + gdp[n] + `</td>
+        <td width="16%">` + gdppc[n] + `</td>`;
+        n++;
+    };
+</script>
+
+<hr id="listbm" style="margin:40px 0 20px 0;">
+<div id="langetym" class="section">
+<div class="lefts">
+
+<h1 class="headings" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Language and Origins</h1>
+    <h2><mark style="color:white;padding:10px;border-radius:10px;background-color:rgb(18, 143, 87)">Etymology</mark></h2>
+    <p id="etym" style="font-size:18px;"></p>
+</div>
+    <div class="rights imagediv">
+    <img style="border-bottom-left-radius:0px;max-height:100vh;" id="etymimg" class="image" src="https://images.ctfassets.net/q60gmaba8x5v/13bykKJqb3ykw5kLw6fCYI/451fd89ba47dcca675bd90d541bef844/__1987_wurde_die_Akropolis_Athens_Teil_des_UNESCO-Welterbes._22.jpg">
+</div>
+</div>
+<div id="languagesinfo" class="section">
+<hr style="margin-top:-1px;margin-bottom:-0px;">
+<div class="lefts">
+    <h2><mark style="color:white;padding:10px;border-radius:10px;background-color:rgb(230, 20, 58)">Languages</mark></h2>
+    <p id="languages" style="font-size:18px;"></p>
+   <table id="langs">
+        <tr>
+            <th>English</th>
+            <th>French</th>
+            <th>German</th>
+            <th>Irish</th>
+            <th>Russian</th>
+            <th>Finnish</th>
+            <th>Basque</th>
+        </tr>
+        <tr>
+           <td>Hello</td>
+           <td>Bonjour</td>
+           <td>Hallo</td>
+           <td>Dia Duit</td>
+           <td><p style="margin-top:10px;">Привет</p><p style="font-size:10px;margin-top:-13px;">Privet</p></td>
+           <td>Hei</td>
+           <td>Kaixo</td>
+        </tr>
+        <tr>
+            <td>One, Two, Three</td>
+            <td>Un, Deux, Trois</td>
+            <td>Eins, Zwei, Drei</td>
+            <td>A Haon, A Dó, A Trí</td>
+            <td><p style="margin-top:10px;">Один два три</p><p style="font-size:10px;margin-top:-13px;">Odin, Dva, Tri</p></td>
+            <td>Yksi, Kaksi, Kolme</td>
+            <td>Bat, Bi, Hiru</td>
+        </tr>
+    </table>
+    <br>
+    <mark style="border-radius:20px;color:white;font-size:12px;background-color:rgb(49, 53, 68);padding:10px;">Translated using <a target="_blank" href="https://translate.google.ca/?sl=en&tl=fr&op=translate" style="color:rgb(36, 144, 245);text-decoration:underline dotted;font-weight:bold;">Google Translate</a>, and <a target="_blank" href="https://gemini.google.com/" style="color:rgb(36, 144, 245);text-decoration:underline dotted;font-weight:bold;">Google Gemini</a> for languages not supported by Google Translate</mark>
+    <p></p>
     </div>
-    <div style="margin-top:80px;float:left; padding:70px;width:242px;height:200px;padding-top:10px;background-color:rgb(0,0,0);">
-    <h3><b>Credits</b></h3>
-    <p>Maps: <a id="link" href="https://www.mapchart.net/" target="_blank">MapChart</a></p>
-    <p>Data and Stats: <a id="link" href="https://en.wikipedia.org/wiki/Main_Page" target="_blank">Wikipedia</a></p>
-    <p>Coding Platform: <a id="link" href="https://github.com/" target="_blank">GitHub</a> </p>
-    <p>and <a id="link" href="https://www.w3schools.com/" target="_blank">W3Schools</a> </p>
-    </div>
-    <div style="margin-top:80px;float:left; padding:70px;width:250px;height:200px;padding-top:10px;background-color:rgb(0,0,0);">
-        <h3><b>Social Media</b></h3>
-        <p>Facebook: <b id="link">@geoencyclopedia</b></p>
-        <p>Twitter/X: <b id="link">@geographyfacts</b></p>
-        <p>Instagram: <b id="link">@geoencyclopedia</b></p>
-    </div>
-    <div style="margin-top:80px;float:right; padding:70px;width:244px;margin-right:-8px;height:200px;padding-top:10px;background-color:rgb(0,0,0);">
-        <b>
-            <p id="link">Privacy Policy</p>
-            <p id="link">Terms and Conditions</p>
-            <p id="link">Terms of Use</p>
-            <p id="link">About Us</p>
-            <p id="link">Legal Info</p>
-        </b>
-    </div>
+
+
+    <div class="rights imagediv">
+    <img style="border-top-left-radius:0px;max-height:100vh;" id="langimg" class="image" src="https://dialogueuk.com/wp-content/uploads/2022/11/AdobeStock_330625360-768x512-1.jpeg">
+</div>
+</div>
+<div style="display:flex;width:100vw;align-items:center;justify-content:center;margin-left:-60px;">
+<ul id="bottom" style="margin-top:88vh;width:auto;padding-inline:25px;display:flex;justify-content:center;height:40px;align-items:center;">
+    <li title="Back"><a id="backbutton" onclick="back()" href="map.html"><img src="back.svg" height="25px"></a></li>
+    <li title="Top"><a href="#pagetop"><img src="top.svg" height="25px"></a></li>
+    <li title="Geo"><a href="#geoinfo"><img src="geo.svg" height="25px"></a></li>
+    <li title="Cities"><a href="#cities"><img src="cities.svg" height="25px"></a></li>
+    <li title="Language"><a href="#langetym"><img src="language.svg" height="25px"></a></li>
+</ul>
 </div>
