@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-<title id="title">South America - Terranium</title>
+<title id="title">Oceania - Terranium</title>
 <link rel="icon" type="image/x-icon" href="/Favicon.svg">
 <style>
      html, body {
@@ -290,11 +290,11 @@
 </div>
 <hr style="margin:50px 0;">
 <a id="back" onclick="back()" href="map.html" style="color:white;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:20px;text-decoration:none;">< Maps</a>
-<input id="searchbar" list="searchcountry" style="margin-left:18px;width:20vw;color:rgb(18, 143, 87);border:2px dashed white;border-radius:100px;padding:10px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" type="text" placeholder="search for a country in south america">
+<input id="searchbar" list="searchcountry" style="margin-left:18px;width:20vw;color:rgb(18, 143, 87);border:2px dashed white;border-radius:100px;padding:10px;font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" type="text" placeholder="search for a country in oceania">
 <button id="searchbtn" style="margin-left:-37px;background-color:rgb(18, 143, 87);border-radius:100000000px;border:none;padding:7px;padding-left:9px;padding-right:9px;"><img src="https://uxwing.com/wp-content/themes/uxwing/download/user-interface/search-magnifying-glass-white-icon.png" height="12px" width="12px"></button>
 <script>
     const randomized = {
-        1: `search for a country in south america`,
+        1: `search for a country in oceania`,
         2: `get started with a quick search`,
         3: `for those of you who can't read a map`,
         4: `imagine not being able to read a map`,
@@ -307,21 +307,10 @@
 </script>
 <datalist id="searchcountry">
     <option>Argentina</option>
-<option>Bolivia</option>
-<option>Brazil</option>
-<option>Chile</option>
-<option>Colombia</option>
-<option>Ecuador</option>
-<option>Guyana</option>
-<option>Paraguay</option>
-<option>Peru</option>
-<option>Suriname</option>
-<option>Uruguay</option>
-<option>Venezuela</option>
 
 </datalist>
 <script>
-const searchcountries = [`Argentina`,`Bolivia`,`Brazil`,`Chile`,`Colombia`,`Ecuador`,`Guyana`,`Paraguay`,`Peru`,`Suriname`,`Uruguay`,`Venezuela`,];
+const searchcountries = [];
 const input = document.getElementById('searchbar');
 const button = document.getElementById('searchbtn');
 
@@ -350,7 +339,7 @@ const button = document.getElementById('searchbtn');
 </script>
 <div class="section">
 <div class="lefts">
-    <h1 id="continent" class="headings" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:60px;color:white;margin-top:20px;"><b id="pagetitle">South America</b></h1>
+    <h1 id="continent" class="headings" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size:60px;color:white;margin-top:20px;"><b id="pagetitle">Oceania</b></h1>
     <p id="tohide" class="headings" style="font-size:18px;margin-top:-30px;margin-bottom:30px;">Click on a country from the map, or use the search bar, or pick from the <a href="#cities1" style="color:white;">List of Countries</a></p>
 <table id="top" style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
        <tr id="flags">
@@ -363,9 +352,9 @@ const button = document.getElementById('searchbtn');
         <th id="capital">Countries</th>
     </tr>
     <tr>
-        <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">17,420,403</td>
-        <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $5.32 trillion</td>
-        <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">440,484,431</td>
+        <td title="Click to copy text" id="area" style="cursor:pointer" onclick="copyarea()">8,487,868</td>
+        <td title="Click to copy text" id="gdp" style="cursor:pointer" onclick="copygdp()">US $2.48 trillion</td>
+        <td title="Click to copy text" id="pop" style="cursor:pointer" onclick="copypop()">47,118,992</td>
         <td style="cursor:pointer" onclick="copycap()" id="cap">idk 48 maybe 52</td>
     </tr>
 
@@ -390,7 +379,7 @@ const button = document.getElementById('searchbtn');
         alert("Text copied!");
     };
     function copycap() {
-        if (document.getElementById('pagetitle').innerHTML != "South America") {
+        if (document.getElementById('pagetitle').innerHTML != "Oceania") {
         let country = document.getElementById('pagetitle').innerHTML;
         let data = document.getElementById('cap').innerHTML;
         navigator.clipboard.writeText(data + " is the capital city of " + country);
@@ -409,23 +398,23 @@ const button = document.getElementById('searchbtn');
 
 
 <div class="rights imagediv" style="top:0;bottom:0;right:0">
-<svg id="svg" width="100%" height="100%" style="border-radius:30px;" viewBox="0 0 246 332" class="asiamap">
-    <image id="countrymap" href="South America.svg" height="100%" style="float:left;" />
-    <title id="countrytitle">South America</title>
-<g onclick="getCountry('Brazil')"><title>Brazil</title><polygon fill="transparent" points="174,41,168,49,163,49,158,48,154,48,154,51,151,51,144,54,141,55,138,52,136,48,139,41,138,39,136,39,137,37,137,35,134,35,134,36,133,38,130,40,127,40,125,41,125,43,123,41,120,41,118,40,116,40,119,43,119,48,122,49,119,51,118,54,113,57,112,55,109,57,107,55,105,55,106,52,104,50,102,52,100,52,94,52,94,55,97,55,97,57,94,58,93,61,95,63,96,66,94,81,91,81,89,82,85,83,82,85,80,90,81,92,78,94,78,97,79,101,82,104,81,106,84,107,85,109,88,109,92,106,92,114,96,114,100,114,103,112,109,109,115,108,115,113,116,117,119,120,123,121,126,122,130,125,132,127,138,128,139,139,147,141,147,145,151,145,152,150,150,156,152,162,151,168,157,169,161,169,164,177,167,176,168,182,168,185,170,185,172,189,173,193,168,195,165,198,162,204,159,208,161,207,166,210,166,212,168,211,174,216,179,220,178,222,179,225,182,221,183,217,187,214,190,203,194,200,195,195,193,189,195,184,199,179,205,177,214,173,219,173,222,168,226,159,230,147,231,136,229,127,234,121,239,110,245,102,245,95,245,85,238,85,229,78,223,75,216,75,210,71,204,76,204,70,190,64,186,61,179,61,181,52,177,50"/></g>
-<g onclick="getCountry('Colombia')"><title>Colombia</title><polygon fill="transparent" points="89,0,91,1,87,3,86,6,84,8,81,15,84,17,85,21,84,23,86,26,91,26,94,27,96,30,104,29,105,31,104,34,103,40,106,43,103,46,105,48,107,54,106,55,106,52,104,50,102,52,101,51,101,52,94,52,94,55,97,56,97,57,93,58,93,61,95,63,96,66,95,73,94,81,93,79,91,79,93,74,93,72,90,72,87,71,85,72,80,72,80,70,78,69,78,67,76,65,74,63,72,60,69,61,67,58,65,59,62,58,60,56,55,53,56,51,56,49,60,47,63,42,62,40,62,33,62,30,60,25,63,22,62,18,65,21,66,18,69,15,71,11,74,6,78,5,83,4"/></g>
-<g onclick="getCountry('Argentina')"><title>Argentina</title><polygon fill="transparent" points="117,167,119,168,123,168,125,172,126,168,130,167,135,173,139,176,145,178,148,180,155,184,154,188,153,192,152,194,158,195,161,194,164,194,167,191,167,185,170,185,172,188,172,193,168,195,165,199,161,205,159,207,158,209,158,215,159,219,160,222,158,224,158,228,165,232,165,236,168,238,169,241,167,247,161,249,155,251,150,250,151,253,153,259,149,261,143,259,141,261,143,266,145,266,148,266,150,268,148,270,145,273,146,277,145,280,142,282,140,286,144,289,149,290,151,294,147,298,147,303,144,306,145,310,148,313,151,316,156,321,164,325,167,325,163,327,158,326,155,326,150,316,146,314,142,313,137,313,133,311,132,306,129,307,125,301,127,298,126,295,126,290,126,287,124,284,125,281,121,279,124,278,124,276,121,277,119,272,117,270,116,266,117,266,114,258,114,250,116,248,113,245,111,238,113,237,111,232,113,228,112,223,110,219,106,213,107,209,109,208,106,203,109,193,111,192,110,189,108,181,113,177,114,173,112,171,115,169"/></g>
-<g onclick="getCountry('Peru')"><title>Peru</title><polygon fill="transparent" points="69,61,72,61,75,64,78,68,80,72,86,71,89,71,93,73,91,78,94,80,91,81,86,82,82,85,81,91,78,94,78,99,81,104,81,106,85,107,85,109,88,109,93,106,93,113,97,114,102,121,100,123,101,128,100,133,100,137,102,140,100,144,100,146,99,149,97,150,93,148,91,144,75,135,70,128,69,124,65,117,59,108,52,94,46,90,45,83,49,77,48,80,49,82,52,82,53,85,56,83,58,79,59,76,66,72,69,68,70,65,71,63"/></g>
-<g onclick="getCountry('Venezuela')"><title>Venezuela</title><polygon fill="transparent" points="87,5,85,6,81,15,85,20,84,23,85,26,91,26,94,27,96,30,104,29,105,31,104,34,103,39,103,41,105,44,103,46,105,48,106,50,107,54,110,57,112,55,113,57,117,54,120,51,122,50,122,48,119,48,118,43,116,40,119,41,122,41,125,43,125,41,129,40,132,38,135,36,131,31,132,28,136,26,134,24,139,20,137,18,134,18,134,15,131,12,128,11,126,10,130,8,125,8,122,6,120,9,117,11,113,10,111,8,107,8,103,9,102,6,98,4,96,1,94,3,95,5,91,6,89,8,90,11,91,15,88,16,86,14,86,11,88,10,88,7"/></g>
-<g onclick="getCountry('Chile')"><title>Chile</title><polygon fill="transparent" points="100,146,102,148,103,153,105,155,105,158,105,161,108,167,110,172,114,172,114,177,109,180,109,183,110,189,111,192,109,194,106,203,108,208,106,213,110,222,113,227,112,232,113,237,111,239,112,244,115,249,113,251,113,258,117,266,117,270,119,271,121,276,124,277,121,279,125,281,125,285,126,290,125,293,128,295,125,300,126,303,128,308,131,306,133,310,136,313,142,313,149,314,151,318,155,325,158,328,162,331,152,329,145,327,137,323,128,317,125,314,119,306,114,295,117,293,116,289,111,289,112,285,112,279,108,271,108,264,106,256,107,252,102,242,104,226,104,218,100,209,100,202,101,186,100,176,100,165,97,149,99,149"/></g>
-<g onclick="getCountry('Ecuador')"><title>Ecuador</title><polygon fill="transparent" points="55,53,60,57,61,59,65,59,69,60,71,65,69,68,65,73,60,75,58,78,56,83,55,85,53,82,49,82,50,79,50,77,51,74,49,73,46,71,11,65,5,67,1,66,0,62,1,60,4,62,7,63,11,65,46,71,47,68,47,65,49,62,51,59,50,56,53,56"/></g>
-<g onclick="getCountry('Bolivia')"><title>Bolivia</title><polygon fill="transparent" points="97,114,101,114,109,109,115,108,115,113,115,115,116,117,119,120,123,121,125,123,130,125,131,127,135,126,137,128,138,134,139,136,140,139,147,140,147,143,150,146,152,149,150,154,151,158,149,157,145,155,140,155,134,157,132,161,133,163,132,169,130,167,126,168,125,173,123,169,120,169,117,167,113,172,111,172,108,164,105,159,106,155,104,154,102,149,99,145,102,140,100,139,100,137,99,133,101,129,100,124,102,121"/></g>
-<g onclick="getCountry('Paraguay')"><title>Paraguay</title><polygon fill="transparent" points="150,158,145,154,141,155,134,156,133,161,133,163,132,169,134,171,135,173,139,175,142,177,146,179,149,181,151,182,154,183,155,185,154,188,153,191,152,194,154,193,159,194,161,195,163,194,165,194,166,192,168,190,168,186,168,183,168,178,166,176,164,177,162,175,161,170,158,168,151,169,152,165,152,163,151,161"/></g>
-<g onclick="getCountry('Uruguay')"><title>Uruguay</title><polygon fill="transparent" points="159,208,161,207,165,211,166,212,167,211,169,213,172,214,175,217,177,219,179,220,178,222,179,225,179,227,177,229,175,231,171,230,169,231,164,229,162,228,159,226,158,222,159,221,158,219,158,216,158,212,158,211,158,209"/></g>
-<g onclick="getCountry('Guyana')"><title>Guyana</title><polygon fill="transparent" points="138,20,144,24,143,29,144,27,148,29,149,31,148,34,149,35,149,36,146,36,146,38,145,40,146,42,147,44,148,44,149,47,150,49,152,51,149,51,147,52,143,53,143,54,141,55,140,54,138,52,137,50,137,48,137,45,138,43,139,41,138,39,136,38,137,37,136,35,134,35,131,32,132,30,132,28,136,26,136,25,135,26,134,24,136,22"/></g>
-<g onclick="getCountry('Suriname')"><title>Suriname</title><polygon fill="transparent" points="149,31,154,32,157,31,158,31,162,32,162,34,161,36,161,40,162,42,162,43,161,45,161,47,160,49,158,48,155,49,154,48,153,49,154,51,152,51,150,50,150,48,149,47,148,44,147,44,146,43,145,40,146,38,146,37,148,36,148,34,149,33"/></g>
-<g style="cursor:auto"><title>French Guiana - Overseas region of France</title><polygon fill="transparent" points="163,32,168,34,170,36,172,38,172,41,169,45,168,48,167,50,165,49,163,49,162,50,160,49,162,47,162,44,163,43,161,41,161,36,162,34"/></g>
-<g style="cursor:auto"><title>Falkland Islands - Overseas territory of the United Kingdom</title><polygon fill="transparent" points="178,316,180,317,182,317,184,317,187,316,189,315,187,314,183,313,182,313,178,313,177,315"/></g>
+<svg id="svg" width="100%" height="100%" style="border-radius:30px;" viewBox="0 0 965 664" class="asiamap">
+    <image id="countrymap" href="Oceania.svg" height="100%" style="float:left;" />
+    <title id="countrytitle">Oceania</title>
+    <g onclick="getCountry('Australia')"><title>Australia</title><polygon fill="transparent" points="262,269,275,302,291,308,298,344,323,356,338,378,361,400,364,433,354,465,340,481,332,509,316,516,300,523,300,542,311,531,318,551,307,568,293,567,283,544,300,542,300,523,281,518,271,525,249,517,237,508,232,495,210,499,199,485,190,473,175,462,162,457,135,463,110,467,96,479,66,480,45,488,26,487,16,474,25,472,24,458,17,434,0,408,4,387,7,372,27,361,52,356,72,351,79,341,81,326,92,322,102,310,122,299,134,306,146,309,152,294,149,279,167,276,181,277,194,284,212,282,210,298,204,308,213,315,232,326,243,332,251,322,250,302,255,288"/></g>
+<g onclick="getCountry('PapuaNewGuinea')"><title>Papua New Guinea</title><polygon fill="transparent" points="248,200,252,199,268,206,278,209,288,214,297,219,307,223,320,221,335,218,344,207,333,202,307,198,298,197,299,193,306,194,326,196,322,187,335,194,350,200,362,209,370,219,380,229,384,235,383,242,372,237,367,224,360,216,355,224,348,229,333,234,314,230,312,237,305,239,310,246,315,250,316,255,323,254,328,261,333,257,339,251,352,256,358,259,351,260,337,260,342,264,353,268,360,277,368,276,365,282,355,279,351,272,337,273,323,271,311,268,301,259,296,250,285,247,278,248,275,254,271,259,265,261,260,260,249,259,249,239"/></g>
+<g onclick="getCountry('NewZealand')"><title>New Zealand</title><polygon fill="transparent" points="526,479,543,484,557,495,562,505,564,512,573,514,584,512,580,523,572,531,560,546,622,604,632,602,635,611,625,610,589,621,498,646,583,617,622,604,560,546,548,545,546,555,535,562,535,569,521,571,515,588,505,594,493,596,477,629,469,631,410,663,471,627,494,596,478,605,486,591,476,586,485,573,494,567,515,557,519,547,529,537,536,543,542,539,552,538,552,531,542,528,551,513,536,491,532,485"/></g>
+<g onclick="getCountry('Fiji')"><title>Fiji</title><polygon fill="transparent" points="573,325,584,323,596,320,601,320,603,326,605,331,609,336,603,340,596,343,594,349,589,338,585,338,584,347,578,348,575,342,571,335,569,330"/></g>
+<g onclick="getCountry('SolomonIslands')"><title>Solomon Islands</title><polygon fill="transparent" points="386,234,386,247,389,253,402,259,414,264,417,282,424,284,441,274,459,275,469,275,477,282,483,281,478,272,472,269,458,271,442,270,437,263,427,249,417,247,406,241,396,239"/></g>
+<g onclick="getCountry('Vanuatu')"><title>Vanuatu</title><polygon fill="transparent" points="476,291,488,298,492,310,494,323,495,332,504,344,509,357,503,357,499,349,490,334,483,323,476,315,474,307"/></g>
+<g onclick="getCountry('Samoa')"><title>Samoa</title><polygon fill="transparent" points="667,295,671,294,675,295,678,298,678,304,676,307,672,308,667,308,665,305,663,302,664,298"/></g>
+<g onclick="getCountry('Kiribati')"><title>Kiribati</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Micronesia')"><title>Micronesia</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Tonga')"><title>Tonga</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('MarshallIslands')"><title>Marshall Islands</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Palau')"><title>Palau</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Nauru')"><title>Nauru</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Tuvalu')"><title>Tuvalu</title><polygon fill="transparent" points=""/></g>
 </svg>
 
 </div>
