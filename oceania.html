@@ -306,20 +306,41 @@
     }, 3000);
 </script>
 <datalist id="searchcountry">
-    <option>Argentina</option>
+    <option>Australia</option>
+<option>Fiji</option>
+<option>Kiribati</option>
+<option>Marshall Islands</option>
+<option>Federated States of Micronesia</option>
+<option>Nauru (Naoero)</option>
+<option>New Zealand</option>
+<option>Palau</option>
+<option>Papua New Guinea</option>
+<option>Samoa</option>
+<option>Solomon Islands</option>
+<option>Tonga</option>
+<option>Tuvalu</option>
+<option>Vanuatu</option>
 
 </datalist>
 <script>
-const searchcountries = [];
+const searchcountries = [`Australia`, `Fiji`, `Kiribati`, `Marshall Islands`, `Federated States of Micronesia`, `Nauru (Naoero)`, `New Zealand`, `Palau`, `Papua New Guinea`, `Samoa`, `Solomon Islands`, `Tonga`, `Tuvalu`, `Vanuatu`,];
 const input = document.getElementById('searchbar');
 const button = document.getElementById('searchbtn');
 
     button.addEventListener("click", function(enter) {
     
         if (searchcountries.includes(input.value)) {
+            if (input.value == "Federated States of Micronesia") {
+                getCountry('Micronesia');
+            } else if (input.value == "Papua New Guinea") {
+                getCountry('PapuaNewGuinea');
+            } else if (input.value == "Nauru (Naoero)") {
+                getCountry('Nauru');
+            } else {
             let value = input.value;
             let refinedvalue = value.replace(" ", "")
             getCountry(refinedvalue);
+            };
         } else {
         alert("Please select a country from the list provided.");
         };
@@ -329,9 +350,17 @@ const button = document.getElementById('searchbtn');
     
     if (event.key === "Enter") {
         if (searchcountries.includes(input.value)) {
+            if (input.value == "Federated States of Micronesia") {
+                getCountry('Micronesia');
+            } else if (input.value == "Papua New Guinea") {
+                getCountry('PapuaNewGuinea');
+            } else if (input.value == "Nauru (Naoero)") {
+                getCountry('Nauru');
+            } else {
             let value = input.value;
             let refinedvalue = value.replace(" ", "")
             getCountry(refinedvalue);
+            };
         } else {
         alert("Please select a country from the list provided.");
         };
@@ -408,13 +437,16 @@ const button = document.getElementById('searchbtn');
 <g onclick="getCountry('SolomonIslands')"><title>Solomon Islands</title><polygon fill="transparent" points="386,234,386,247,389,253,402,259,414,264,417,282,424,284,441,274,459,275,469,275,477,282,483,281,478,272,472,269,458,271,442,270,437,263,427,249,417,247,406,241,396,239"/></g>
 <g onclick="getCountry('Vanuatu')"><title>Vanuatu</title><polygon fill="transparent" points="476,291,488,298,492,310,494,323,495,332,504,344,509,357,503,357,499,349,490,334,483,323,476,315,474,307"/></g>
 <g onclick="getCountry('Samoa')"><title>Samoa</title><polygon fill="transparent" points="667,295,671,294,675,295,678,298,678,304,676,307,672,308,667,308,665,305,663,302,664,298"/></g>
-<g onclick="getCountry('Kiribati')"><title>Kiribati</title><polygon fill="transparent" points=""/></g>
-<g onclick="getCountry('Micronesia')"><title>Micronesia</title><polygon fill="transparent" points=""/></g>
-<g onclick="getCountry('Tonga')"><title>Tonga</title><polygon fill="transparent" points=""/></g>
-<g onclick="getCountry('MarshallIslands')"><title>Marshall Islands</title><polygon fill="transparent" points=""/></g>
-<g onclick="getCountry('Palau')"><title>Palau</title><polygon fill="transparent" points=""/></g>
-<g onclick="getCountry('Nauru')"><title>Nauru</title><polygon fill="transparent" points=""/></g>
-<g onclick="getCountry('Tuvalu')"><title>Tuvalu</title><polygon fill="transparent" points=""/></g>
+<g onclick="getCountry('Kiribati')"><title>Kiribati</title><polygon fill="transparent" points="610,157,616,157,620,160,622,165,620,170,616,172,611,171,607,168,607,163,888,140,891,142,893,144,891,146,888,144,888,140,607,163"/></g>
+<g onclick="getCountry('Micronesia')"><title>Federated States of Micronesia</title><polygon fill="transparent" points="379,68,383,67,388,68,391,72,391,77,387,81,381,82,378,79,376,75,377,71"/></g>
+<g onclick="getCountry('Tonga')"><title>Tonga</title><polygon fill="transparent" points="645,360,648,360,651,361,653,364,654,368,653,371,650,374,645,374,642,373,639,371,639,367,640,363,642,361"/></g>
+<g onclick="getCountry('MarshallIslands')"><title>Marshall Islands</title><polygon fill="transparent" points="561,56,564,55,567,56,570,59,571,62,571,64,570,67,568,68,566,70,563,70,560,70,559,67,557,65,557,61,558,58"/></g>
+<g onclick="getCountry('Palau')"><title>Palau</title><polygon fill="transparent" points="184,77,187,76,190,76,192,77,194,79,195,81,195,84,195,86,193,89,190,90,187,90,184,89,182,87,181,85,181,83,181,80,183,78"/></g>
+<g onclick="getCountry('Nauru')"><title>Naoero</title><polygon fill="transparent" points="480,175,483,176,485,177,486,179,487,182,487,185,486,187,483,189,480,190,477,189,474,187,473,185,473,182,473,180,474,178,476,176,478,175"/></g>
+<g onclick="getCountry('Tuvalu')"><title>Tuvalu</title><polygon fill="transparent" points="588,247,591,248,594,249,596,252,597,256,596,259,593,261,589,261,586,261,583,259,582,255,582,252,584,249"/></g>
+<g style="cursor:auto"><title>New Caledonia - Overseas region of France</title><polygon fill="transparent" points="450,351,456,355,464,360,475,357,481,358,486,362,491,367,490,374,486,380,477,376,470,372,463,369,457,363,454,358"/></g>
+<g style="cursor:auto"><title>French Polynesia - Overseas region of France</title><polygon fill="transparent" points="825,242,824,380,875,431,947,435,964,388,964,241"/></g>
+<g style="cursor:auto"><title>Cook Islands (New Zealand)</title><polygon fill="transparent" points="720,271,725,322,682,339,683,382,811,393,802,254,717,253"/></g>
 </svg>
 
 </div>
@@ -441,98 +473,124 @@ const button = document.getElementById('searchbtn');
 <script>
 
 function getCountry(countryname) {
-    const nolangs = ['Venezuela', 'Ecuador', 'Chile'];
-    const nothing = ['Guyana', 'Suriname', 'Bolivia', 'Paraguay', 'Uruguay'];
+    const nolangs = [];
+    const nothing = ['PapuaNewGuinea', 'Palau', 'Micronesia', 'MarshallIslands', 'Kiribati', 'Nauru', 'Tuvalu', 'SolomonIslands', 'Vanuatu', 'Fiji', 'Samoa', 'Tonga'];
     let area = {
-       Brazil: "8,358,140",
-Colombia: "1,038,700",
-Argentina: "2,736,690",
-Peru: "1,279,996",
-Venezuela: "882,050",
-Chile: "743,812",
-Ecuador: "276,841",
-Bolivia: "1,083,301",
-Paraguay: "397,302",
-Uruguay: "175,015",
-Guyana: "196,849",
-Suriname: "156,000",
-FrenchGuiana: "83,534",
-FalklandIslands: "12,173"
+       Australia: "7,682,300",
+PapuaNewGuinea: "452,860",
+NewZealand: "264,537",
+Fiji: "18,274",
+SolomonIslands: "27,986",
+Vanuatu: "12,189",
+NewCaledonia: "18,275",
+FrenchPolynesia: "3,827",
+Samoa: "2,821",
+Guam: "544",
+Kiribati: "811",
+Micronesia: "702",
+Tonga: "717",
+AmericanSamoa: "224",
+NorthernMarianaIslands: "464",
+MarshallIslands: "181",
+Palau: "459",
+CookIslands: "236",
+Nauru: "21",
+WallisAndFutuna: "142",
+Tuvalu: "26",
+Tokelau: "12",
+Niue: "260"
     };
     let gdp = {
-       Brazil: "$2.28 trillion",
-Colombia: "$457.41 billion",
-Argentina: "$683.1 billion",
-Peru: "$334.85 billion",
-Venezuela: "$99.66 billion",
-Chile: "$357.37 billion",
-Ecuador: "$130.32 billion",
-Bolivia: "$64.77 billion",
-Paraguay: "$49.28 billion",
-Uruguay: "$85.35 billion",
-Guyana: "$27.1 billion",
-Suriname: "$4.52 billion",
+       Australia: "$2.11 trillion",
+PapuaNewGuinea: "$36.3 billion",
+NewZealand: "$273.39 billion",
+Fiji: "$6.57 billion",
+SolomonIslands: "$1.87 billion",
+Vanuatu: "$1.39 billion",
+Samoa: "$1.35 billion",
+Kiribati: "$402 million",
+Micronesia: "$531 million",
+Tonga: "$727 million",
+MarshallIslands: "$338 million",
+Palau: "$373 million",
+Nauru: "$196 million",
+Tuvalu: "$83 million",
     };
     let info = {
 
         };
     let pop = {
-     Brazil: "213,562,666",
-Colombia: "53,936,226",
-Argentina: "46,003,734",
-Peru: "34,922,148",
-Venezuela: "28,633,711",
-Chile: "19,945,850",
-Ecuador: "18,444,506",
-Bolivia: "12,749,291",
-Paraguay: "7,095,279",
-Uruguay: "3,382,537",
-Guyana: "840,890",
-Suriname: "645,256",
-FrenchGuiana: "318,872",
-FalklandIslands: "3,465"
+    Australia: "27,227,096",
+PapuaNewGuinea: "10,947,848",
+NewZealand: "5,287,479",
+Fiji: "937,282",
+SolomonIslands: "858,288",
+Vanuatu: "342,564",
+NewCaledonia: "297,892",
+FrenchPolynesia: "283,076",
+Samoa: "220,528",
+Guam: "170,185",
+Kiribati: "138,445",
+Micronesia: "114,182",
+Tonga: "103,291",
+AmericanSamoa: "45,318",
+NorthernMarianaIslands: "42,914",
+MarshallIslands: "35,075",
+Palau: "17,614",
+CookIslands: "12,826",
+Nauru: "12,101",
+WallisAndFutuna: "11,113",
+Tuvalu: "9,362",
+Tokelau: "2,691",
+Niue: "1,822"
     };
     let names = {
-        Brazil: "Brazil",
-Colombia: "Colombia",
-Argentina: "Argentina",
-Peru: "Peru",
-Venezuela: "Venezuela",
-Chile: "Chile",
-Ecuador: "Ecuador",
-Bolivia: "Bolivia",
-Paraguay: "Paraguay",
-Uruguay: "Uruguay",
-Guyana: "Guyana",
-Suriname: "Suriname",
+        Australia: "Australia",
+PapuaNewGuinea: "Papua New Guinea",
+NewZealand: "New Zealand",
+Fiji: "Fiji",
+SolomonIslands: "Solomon Islands",
+Vanuatu: "Vanuatu",
+Samoa: "Samoa",
+Kiribati: "Kiribati",
+Micronesia: "Federated States of Micronesia",
+Tonga: "Tonga",
+MarshallIslands: "Marshall Islands",
+Palau: "Palau",
+Nauru: "Naoero",
+Tuvalu: "Tuvalu",
     };
     let caps = {
-        Brazil: "Brasília",
-Colombia: "Bogotá",
-Argentina: "Buenos Aires",
-Peru: "Lima",
-Venezuela: "Caracas",
-Chile: "Santiago",
-Ecuador: "Quito",
-Bolivia: "La Paz, Sucre",
-Paraguay: "Asunción",
-Uruguay: "Montevideo",
-Guyana: "Georgetown",
-Suriname: "Paramaribo",
+        Australia: "Canberra",
+PapuaNewGuinea: "Port Moresby",
+NewZealand: "Wellington",
+Fiji: "Suva",
+SolomonIslands: "Honiara",
+Vanuatu: "Port Vila",
+Samoa: "Apia",
+Kiribati: "South Tarawa",
+Micronesia: "Palikir",
+Tonga: "Nuku'alofa",
+MarshallIslands: "Majuro",
+Palau: "Ngerulmud",
+Nauru: "Yaren",
+Tuvalu: "Funafuti",
     };
     let flag = {
-        Brazil: "https://thumb.wikimedia.org/wikipedia/en/thumb/0/05/Flag_of_Brazil.svg/1280px-Flag_of_Brazil.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Colombia: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGQLbSg1pjkWsIOQGeqAtAT5L2F6yhM-rigOVMirvDrg&s=10",
-Argentina: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_Argentina.svg/1280px-Flag_of_Argentina.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Peru: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Flag_of_Peru.svg/1280px-Flag_of_Peru.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Venezuela: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Flag_of_Venezuela.svg/1280px-Flag_of_Venezuela.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Chile: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_Chile.svg/1280px-Flag_of_Chile.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Ecuador: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Flag_of_Ecuador.svg/1280px-Flag_of_Ecuador.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Bolivia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Bandera_de_Bolivia_%28Estado%29.svg/1280px-Bandera_de_Bolivia_%28Estado%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Paraguay: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Paraguay.svg/1280px-Flag_of_Paraguay.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Uruguay: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_Uruguay.svg/1280px-Flag_of_Uruguay.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Guyana: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Flag_of_Guyana.svg/1280px-Flag_of_Guyana.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-Suriname: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Flag_of_Suriname.svg/1280px-Flag_of_Suriname.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+        Australia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Flag_of_Australia_%28converted%29.svg/1280px-Flag_of_Australia_%28converted%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+PapuaNewGuinea: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Flag_of_Papua_New_Guinea.svg/1280px-Flag_of_Papua_New_Guinea.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+NewZealand: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Flag_of_New_Zealand.svg/1280px-Flag_of_New_Zealand.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Fiji: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Fiji.svg/330px-Flag_of_Fiji.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+SolomonIslands: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Flag_of_the_Solomon_Islands.svg/1280px-Flag_of_the_Solomon_Islands.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Vanuatu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Flag_of_Vanuatu_%28official%29.svg/1280px-Flag_of_Vanuatu_%28official%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Samoa: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_Samoa.svg/1280px-Flag_of_Samoa.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Kiribati: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Flag_of_Kiribati.svg/1280px-Flag_of_Kiribati.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Micronesia: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Flag_of_the_Federated_States_of_Micronesia.svg/1280px-Flag_of_the_Federated_States_of_Micronesia.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Tonga: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_Tonga.svg/1280px-Flag_of_Tonga.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+MarshallIslands: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Flag_of_the_Marshall_Islands.svg/1280px-Flag_of_the_Marshall_Islands.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Palau: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Palau.svg/1280px-Flag_of_Palau.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Nauru: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Flag_of_Nauru.svg/1280px-Flag_of_Nauru.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+Tuvalu: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Flag_of_Tuvalu.svg/1280px-Flag_of_Tuvalu.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
         };
     let geo = {
         
@@ -564,7 +622,7 @@ document.getElementById('gdp').innerHTML = "US " + gdp[countryname];
 document.getElementById('pop').innerHTML = pop[countryname];
 document.getElementById('capital').innerHTML = "Capital City";
 document.getElementById('cap').innerHTML = caps[countryname];
-document.getElementById('back').innerHTML = "< Maps < South America";
+document.getElementById('back').innerHTML = "< Maps < Oceania";
 document.getElementById('back').href = "";
 document.getElementById('backbutton').href = "";
 document.getElementById('info').innerHTML = info[countryname];
@@ -617,10 +675,10 @@ if (nothing.includes(countryname)) {
 document.getElementById('langetym').innerHTML = '';
 document.getElementById('languagesinfo').innerHTML = '';
 document.getElementById('cities').innerHTML = '';
-document.getElementById('geoinfo').innerHTML = 'Nothing here yet... explore more countries in <a href="south america.html">South America</a>';
+document.getElementById('geoinfo').innerHTML = 'Nothing here yet... explore more countries in <a href="oceania.html">Oceania</a>';
 };
 if (nolangs.includes(countryname)) {
-document.getElementById('cities').innerHTML = 'More on Languages, Etymology, and Cultures to come soon... explore more countries in <a href="south america.html">South America</a>';
+document.getElementById('cities').innerHTML = 'More on Languages, Etymology, and Cultures to come soon... explore more countries in <a href="oceania.html">Oceania</a>';
 document.getElementById('langetym').innerHTML = '';
 document.getElementById('languagesinfo').innerHTML = '';
 };
@@ -628,7 +686,7 @@ document.getElementById('languagesinfo').innerHTML = '';
 }
 
 function back() {
-    if (document.getElementById('back').innerHTML == "< Maps < South America") {
+    if (document.getElementById('back').innerHTML == "< Maps < Oceania") {
         document.getElementById('back').getAttribute('href') = "";
     } else {
         document.getElementById('back').getAttribute('href') = "map.html";
@@ -642,33 +700,33 @@ function back() {
 <h1 class="headings" style="color:white;"><b>Top Cities</b></h1>
 <div class="topcities" style="color:white;">
     <div id="cities1" class="cities1">
-        <img id="cityimg1" class="cityimgs" src="https://d2vbr83hnyiux1.cloudfront.net/image/975050285728/image_5jmsgst0u55dtcd5juhiusb942?auto=compress&format=auto&fit=crop&q=50&w=1200&h=800">
-        <h3 id="city1">São Paulo</h3>
+        <img id="cityimg1" class="cityimgs" src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+        <h3 id="city1">Sydney</h3>
         <p id="desc1"></p>
     </div>
     <div id="cities2" class="cities2">
-        <img id="cityimg2" class="cityimgs" src="https://www.22places.com/images/2023/05/puerto-madero-puente-de-la-mujer.jpg">
-        <h3 id="city2">Buenos Aires</h3>
+        <img id="cityimg2" class="cityimgs" src="https://images.unsplash.com/photo-1766766784935-a89ae5eadf4f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+        <h3 id="city2">Melbourne</h3>
         <p id="desc2"></p>
     </div>
      <div id="cities3" class="cities3">
-        <img  id="cityimg3" class="cityimgs" src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=400%2Cheight=265%2Cdpr=2/tour_img/76adca5785b0cbba4649abac153166027aa6ca920608f221b615298355361431.jpg">
-        <h3 id="city3">Bogotá</h3>
+        <img  id="cityimg3" class="cityimgs" src="https://images.unsplash.com/photo-1677557769796-a63930e463b5?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+        <h3 id="city3">Auckland</h3>
         <p id="desc3"></p>
     </div>
      <div id="cities4" class="cities4">
-        <img  id="cityimg4" class="cityimgs" src="https://dynamic-media.tacdn.com/media/photo-o/2f/ba/e1/6f/caption.jpg?w=2400&h=-1&s=1">
-        <h3 id="city4">Lima</h3>
+        <img  id="cityimg4" class="cityimgs" src="https://images.unsplash.com/photo-1777086000918-b0f1582e222a?q=80&w=1228&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+        <h3 id="city4">Perth</h3>
         <p id="desc4"></p>
     </div>
      <div id="cities5" class="cities5">
-        <img id="cityimg5"  class="cityimgs" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/22/12/7d/caption.jpg?w=1200&h=-1&s=1">
-        <h3 id="city5">Rio de Janeiro</h3>
+        <img id="cityimg5"  class="cityimgs" src="https://images.unsplash.com/photo-1566734904496-9309bb1798ae?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+        <h3 id="city5">Brisbane</h3>
         <p id="desc5"></p>
     </div>
      <div id="cities6" class="cities6">
-        <img id="cityimg6"  class="cityimgs" src="https://media.istockphoto.com/id/1644683855/photo/panoramic-view-of-santiago-de-chile-with-the-andes-mountain-range-in-the-back.jpg?s=612x612&w=0&k=20&c=bb78bG0lxjHLJ-JubHcP5wB9qMe65askpewe0CQRkWE=">
-        <h3 id="city6">Santiago</h3>
+        <img id="cityimg6"  class="cityimgs" src="https://images.unsplash.com/photo-1558406665-ce46cc44e96e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+        <h3 id="city6">Adelaide</h3>
         <p id="desc6"></p>
     </div>
 </div>
@@ -696,113 +754,127 @@ function back() {
 </div>
 <script>
     let area = {
-      1: "8,358,140",
-2: "1,038,700",
-3: "2,736,690",
-4: "1,279,996",
-5: "882,050",
-6: "743,812",
-7: "276,841",
-8: "1,083,301",
-9: "397,302",
-10: "175,015",
-11: "196,849",
-12: "156,000",
+     1: "7,682,300",
+2: "452,860",
+3: "264,537",
+4: "18,274",
+5: "27,986",
+6: "12,189",
+7: "2,821",
+8: "811",
+9: "702",
+10: "717",
+11: "181",
+12: "459",
+13: "21",
+14: "26",
     };
     let pop = {
-       1: "213,562,666",
-2: "53,936,226",
-3: "46,003,734",
-4: "34,922,148",
-5: "28,633,711",
-6: "19,945,850",
-7: "18,444,506",
-8: "12,749,291",
-9: "7,095,279",
-10: "3,382,537",
-11: "840,890",
-12: "645,256",
+       1: "27,227,096",
+2: "10,947,848",
+3: "5,287,479",
+4: "937,282",
+5: "858,288",
+6: "342,564",
+7: "220,528",
+8: "138,445",
+9: "114,182",
+10: "103,291",
+11: "35,075",
+12: "17,614",
+13: "12,101",
+14: "9,362",
     };
     let names = {
-      1: "Brazil",
-2: "Colombia",
-3: "Argentina",
-4: "Peru",
-5: "Venezuela",
-6: "Chile",
-7: "Ecuador",
-8: "Bolivia",
-9: "Paraguay",
-10: "Uruguay",
-11: "Guyana",
-12: "Suriname",
+      1: "Australia",
+2: "Papua New Guinea",
+3: "New Zealand",
+4: "Fiji",
+5: "Solomon Islands",
+6: "Vanuatu",
+7: "Samoa",
+8: "Kiribati",
+9: "Federated States of Micronesia",
+10: "Tonga",
+11: "Marshall Islands",
+12: "Palau",
+13: "Nauru (Naoero)",
+14: "Tuvalu",
     };
     let dens = {
-      1: "26",
-2: "52",
-3: "17",
-4: "27",
-5: "32",
-6: "27",
-7: "67",
-8: "12",
-9: "18",
-10: "19",
-11: "4",
-12: "4",
+      1: "4",
+2: "24",
+3: "20",
+4: "51",
+5: "31",
+6: "28",
+7: "78",
+8: "171",
+9: "163",
+10: "144",
+11: "194",
+12: "38",
+13: "576",
+14: "360",
     };
     let countrynames = {
-      1: "Brazil",
-2: "Colombia",
-3: "Argentina",
-4: "Peru",
-5: "Venezuela",
-6: "Chile",
-7: "Ecuador",
-8: "Bolivia",
-9: "Paraguay",
-10: "Uruguay",
-11: "Guyana",
-12: "Suriname",
+      1: "Australia",
+2: "PapuaNewGuinea",
+3: "NewZealand",
+4: "Fiji",
+5: "SolomonIslands",
+6: "Vanuatu",
+7: "Samoa",
+8: "Kiribati",
+9: "Micronesia",
+10: "Tonga",
+11: "MarshallIslands",
+12: "Palau",
+13: "Nauru",
+14: "Tuvalu",
     };
     let gdppc = {
-       1: "$10,713",
-2: "$8,562",
-3: "$14,898",
-4: "$9,684",
-5: "$3,495",
-6: "$17,995",
-7: "$7,125",
-8: "$5,148",
-9: "$7,027",
-10: "$25,216",
-11: "$32,414",
-12: "$7,070",
+       1: "$75,172",
+2: "$3,418",
+3: "$51,043",
+4: "$7,034",
+5: "$2,295",
+6: "$4,052",
+7: "$6,303",
+8: "$3,058",
+9: "$7,010",
+10: "$7,343",
+11: "$9,085",
+12: "$21,308",
+13: "$16,076",
+14: "$8,367",
     };
     let gdp = {
-        1: "$2.28 trillion",
-2: "$457.41 billion",
-3: "$683.1 billion",
-4: "$334.85 billion",
-5: "$99.66 billion",
-6: "$357.37 billion",
-7: "$130.32 billion",
-8: "$64.77 billion",
-9: "$49.28 billion",
-10: "$85.35 billion",
-11: "$27.1 billion",
-12: "$4.52 billion",
+        1: "$2.11 trillion",
+2: "$36.3 billion",
+3: "$273.39 billion",
+4: "$6.57 billion",
+5: "$1.87 billion",
+6: "$1.39 billion",
+7: "$1.35 billion",
+8: "$402 million",
+9: "$531 million",
+10: "$727 million",
+11: "$338 million",
+12: "$373 million",
+13: "$196 million",
+14: "$83 million",
     };
     let tr = "";
     let i = 1;
-    while (i < 13) {
+    while (i < 15) {
         tr += `<tr id="` + i + `">
      </tr>`;
      i++;
     };
     document.getElementById('list').innerHTML += tr;
     let n = 1;
-    while (n < 13) {
+    while (n < 15) {
         document.getElementById(n).innerHTML = `<td>` + n + `</td>
         <td id="names" onclick="getCountry('` + countrynames[n] + `')" style="text-align:left;cursor:pointer;" width="19%"><a href="#back" style="text-decoration:none;">` + names[n] + `</a></td>
         <td width="16%">` + pop[n] + `</td>
